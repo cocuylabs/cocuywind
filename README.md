@@ -99,14 +99,10 @@ The two color forms collapse to the same resolved CSS string at `serializeTheme(
 ## Installation
 
 ```sh
-pnpm add cocuywind
-# or
-npm install cocuywind
-# or
-yarn add cocuywind
+pnpm add https://github.com/cocuylabs/cocuywind/releases/download/v0.2.0/cocuywind-0.2.0.tgz
 ```
 
-Pin the exact version (`"cocuywind": "0.2.0"`) and keep every app that renders the same stored theme on the same version. `cocuywind/react` also needs `@radix-ui/react-select` (optional peer).
+Releases are tarballs attached to GitHub Releases (not on npm). Pin the release URL and keep every app that renders the same stored theme on the same release. `cocuywind/react` also needs `@radix-ui/react-select` (optional peer).
 
 ---
 

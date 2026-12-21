@@ -2,12 +2,12 @@
 
 ## 0.2.0 — 2026-12-21
 
-First npm release. Breaking throughout; nothing outside waitless consumed 0.1.
+First packaged release. Breaking throughout; nothing outside waitless consumed 0.1.
 
 ### Breaking
 
-- **Distributed through npm** with exact versions. `dist/` is no longer in git;
-  CI builds and publishes each `v*` tag. `COCUYWIND_VERSION` is the package
+- **Distributed as GitHub Release tarballs** (`releases/download/v<x>/cocuywind-<x>.tgz`).
+  `dist/` is no longer in git; CI tests, packs and attaches each `v*` tag. `COCUYWIND_VERSION` is the package
   version (no date or hash), so builds are deterministic.
 - **`label` is gone** from `Theme`, `StoredTheme`, `createTheme`, `StealMeta`.
   Names live only in the i18n JSON: `themeLabel(name, locale)` /

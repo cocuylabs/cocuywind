@@ -22,7 +22,7 @@ Live preview (admin)
   └── themeCssVars(serializeTheme(theme), mode, { pattern }) → inline vars
 ```
 
-The library is the shared contract. `StoredTheme` is pre-resolved CSS, but a dashboard user writes it and a public page puts it inside `<style>`, so it only reaches CSS through `storedThemeToCSS` / `themeCssVars`, which validate every value. Published to npm (`dist/` is not in git); consumers pin the exact version — see `CONSUMING.md` → Versions.
+The library is the shared contract. `StoredTheme` is pre-resolved CSS, but a dashboard user writes it and a public page puts it inside `<style>`, so it only reaches CSS through `storedThemeToCSS` / `themeCssVars`, which validate every value. Released as GitHub Release tarballs (`dist/` is not in git); consumers pin the release URL — see `CONSUMING.md` → Versions.
 
 ---
 

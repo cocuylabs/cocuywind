@@ -1,7 +1,7 @@
 # Dependencies
 node_modules/
 
-# Build output — published to npm by CI, never committed
+# Build output — packed into GitHub Releases by CI, never committed
 dist/
 playground/dist/
 

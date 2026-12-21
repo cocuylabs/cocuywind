@@ -36,7 +36,7 @@ A `StoredTheme` bundles two independent concerns that were set separately in the
 
 ### Required dependency
 ```
-cocuywind                (runtime, exact version — the same one every consumer uses)
+cocuywind                (runtime, a release tarball URL — the same one every consumer uses)
 cocuywind/react          (runtime, for ThemePicker + ThemeProvider)
 @radix-ui/react-select   (optional peer — only when you use cocuywind/react)
 ```
@@ -221,7 +221,7 @@ The relevant metadata fields on `StoredTheme` (all prefixed `_` — do not depen
 ## Consumer app (Astro, React storefront, etc.)
 
 ### Required dependency
-`cocuywind` (server-only is enough), at the exact version the admin panel uses. Do not re-implement `storedThemeToCSS`: it is where the validation lives.
+`cocuywind` (server-only is enough), at the same release the admin panel uses. Do not re-implement `storedThemeToCSS`: it is where the validation lives.
 
 ### Reading a stored theme
 
@@ -497,7 +497,7 @@ Each `Theme` has a `category` field (`'Basic' | 'Curated' | 'TweakCN'`) if you w
 
 ## Versions
 
-cocuywind is published to npm; consumers pin the **exact** version (`"cocuywind": "0.2.0"`, no `^`), and every app that renders the same `StoredTheme` uses the same version — the preview and the saved page then run the same code. A release is `pnpm version <x> && git push --follow-tags`; CI publishes the tag. `COCUYWIND_VERSION` is the package version, for checking what is live.
+Each release is a tarball attached to a GitHub Release (no npm, no `dist/` in git). Consumers pin the release asset URL — `"cocuywind": "https://github.com/cocuylabs/cocuywind/releases/download/v0.2.0/cocuywind-0.2.0.tgz"` — and every app that renders the same `StoredTheme` pins the same one, so the preview and the saved page run the same code (the lockfile records the tarball's integrity hash). A release is `pnpm version <x> && git push --follow-tags`; CI tests, packs and attaches it. `COCUYWIND_VERSION` is the package version, for checking what is live.
 
 ## Stability guarantees
 
