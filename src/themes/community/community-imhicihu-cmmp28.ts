@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityImhicihuCmmp28Theme = defineTheme({
   name: 'community-imhicihu-cmmp28',
-  label: 'Imhicihu',
   _sourceName: 'imhicihu',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityNubanckCmlf40Theme = defineTheme({
   name: 'community-nubanck-cmlf40',
-  label: 'Nubanck',
   _sourceName: 'nubanck',
   category: 'Community',
   light: {

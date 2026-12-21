@@ -33,7 +33,7 @@ export function buildTheme(
     }
 
     const ref = createTheme({
-      name: 'ref', label: 'ref',
+      name: 'ref',
       primary:   customPrimary   ?? 'blue',
       neutral:   customNeutral === 'none' ? undefined : (customNeutral ?? undefined),
       secondary: customSecondary ?? undefined,
@@ -80,7 +80,6 @@ export function buildTheme(
   return Object.assign(
     createTheme({
       name:  `custom-${primary}${neutral ? `-${neutral}` : ''}${secondary ? `-${secondary}` : ''}${accent ? `-${accent}` : ''}`,
-      label: `Custom (${primary})`,
       primary, neutral, secondary, accent,
     }),
     {

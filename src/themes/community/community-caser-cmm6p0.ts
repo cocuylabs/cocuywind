@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityCaserCmm6p0Theme = defineTheme({
   name: 'community-caser-cmm6p0',
-  label: 'Caser',
   _sourceName: 'Caser',
   category: 'Community',
   light: {

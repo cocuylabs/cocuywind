@@ -30,8 +30,6 @@ function normalizeColor(value: string): string {
 export interface StealMeta {
   /** Machine key for the stolen theme */
   name?: string
-  /** Display label */
-  label?: string
 }
 
 /**
@@ -48,13 +46,13 @@ export interface StealMeta {
  *   '--radius': '0.5rem',
  *   // ... etc
  * }
- * const stored = themeFromCSSVars(vars, { name: 'stolen', label: 'Stolen' })
+ * const stored = themeFromCSSVars(vars, { name: 'stolen' })
  *
  * @example
  * // From the browser snippet (see `browserSnippet`):
  * const stored = themeFromCSSVars(
  *   JSON.parse(clipboardText),
- *   { name: 'stolen', label: 'Stolen' }
+ *   { name: 'stolen' }
  * )
  */
 export function themeFromCSSVars(
@@ -90,7 +88,6 @@ export function themeFromCSSVars(
 
   return {
     name:    meta?.name  ?? 'stolen',
-    label:   meta?.label ?? 'Stolen Theme',
     styles:  { light, dark },
     fonts,
     pattern: { type: 'none' },
@@ -118,7 +115,7 @@ export function themeFromCSSVars(
  *     --primary: oklch(0.707 0.165 254.624);
  *   }
  * `
- * const stored = themeFromCSS(css, { name: 'stolen', label: 'Stolen' })
+ * const stored = themeFromCSS(css, { name: 'stolen' })
  */
 export function themeFromCSS(
   cssText: string,
@@ -170,7 +167,6 @@ export function themeFromCSS(
 
   return {
     name:    meta?.name  ?? 'stolen',
-    label:   meta?.label ?? 'Stolen Theme',
     styles:  { light: lightResolved, dark: darkResolved },
     fonts,
     pattern: { type: 'none' },

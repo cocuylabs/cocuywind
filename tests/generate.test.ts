@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { generateCSS, generateThemeVariables, storedThemeToCSS, resolveTokens } from '../src/generate.js'
+import { generateCSS, generateThemeVariables, storedThemeToCSS, themeCssVars, resolveTokens, TAILWIND_THEME_BRIDGE } from '../src/generate.js'
 import { serializeTheme } from '../src/serialize.js'
 import { oceanTheme } from '../src/themes/builtin/ocean.js'
 import { claudeTheme } from '../src/themes/tweakcn/claude.js'
@@ -20,11 +20,11 @@ describe('generateThemeVariables', () => {
 })
 
 describe('generateCSS', () => {
-  it('outputs :root, .dark, and @theme inline blocks', () => {
+  it('outputs :root and .dark blocks, and no build-time @theme', () => {
     const css = generateCSS(oceanTheme)
     expect(css).toContain(':root {')
     expect(css).toContain('.dark {')
-    expect(css).toContain('@theme inline {')
+    expect(css).not.toContain('@theme')
   })
 
   it('includes all 19 color variables in :root', () => {
@@ -52,29 +52,54 @@ describe('generateCSS', () => {
     expect(css).toContain('h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, inherit); }')
   })
 
-  it('maps CSS vars to Tailwind @theme vars', () => {
-    const css = generateCSS(oceanTheme)
-    expect(css).toContain('--color-primary: var(--primary)')
-    expect(css).toContain('--color-background: var(--background)')
-    expect(css).toContain('--radius-sm: calc(var(--radius) - 4px)')
+  it('TAILWIND_THEME_BRIDGE maps CSS vars to Tailwind utilities', () => {
+    expect(TAILWIND_THEME_BRIDGE).toContain('@theme inline {')
+    expect(TAILWIND_THEME_BRIDGE).toContain('--color-primary: var(--primary)')
+    expect(TAILWIND_THEME_BRIDGE).toContain('--color-background: var(--background)')
+    expect(TAILWIND_THEME_BRIDGE).toContain('--radius-sm: calc(var(--radius) - 4px)')
+    expect(TAILWIND_THEME_BRIDGE).toContain('--shadow-md: var(--shadow-md);')
   })
 })
 
 describe('storedThemeToCSS', () => {
-  it('produces equivalent output to generateCSS for the same theme', () => {
+  it('is what generateCSS emits for the same theme', () => {
+    expect(storedThemeToCSS(serializeTheme(oceanTheme))).toBe(generateCSS(oceanTheme))
+  })
+
+  it('emits nothing for a theme that fails validation', () => {
     const stored = serializeTheme(oceanTheme)
-    const cssFromStored = storedThemeToCSS(stored)
-    const cssFromTheme = generateCSS(oceanTheme)
+    const injected = { ...stored, styles: { ...stored.styles, light: { ...stored.styles.light, primary: 'red}</style><script>alert(1)</script>' } } }
+    expect(storedThemeToCSS(injected)).toBe('')
+    expect(themeCssVars(injected, 'light')).toBeNull()
+  })
+})
 
-    // Both should contain the same structure
-    expect(cssFromStored).toContain(':root {')
-    expect(cssFromStored).toContain('.dark {')
-    expect(cssFromStored).toContain('@theme inline {')
+/** Parses `selector { --a: b; }` blocks into maps, keyed by selector. */
+function blocks(css: string): Record<string, Record<string, string>> {
+  const out: Record<string, Record<string, string>> = {}
+  for (const [, selector, body] of css.matchAll(/^(:root|\.dark) \{\n([\s\S]*?)\n\}/gm)) {
+    out[selector] = Object.fromEntries([...body.matchAll(/^\s+(--[\w-]+): (.*);$/gm)].map(([, k, v]) => [k, v]))
+  }
+  return out
+}
 
-    // Both should resolve primary to the same oklch value
-    const primaryFromStored = cssFromStored.match(/--primary: (oklch\([^)]+\))/)?.[1]
-    const primaryFromTheme  = cssFromTheme.match(/--primary: (oklch\([^)]+\))/)?.[1]
-    expect(primaryFromStored).toBe(primaryFromTheme)
+describe('themeCssVars — the one theme → CSS path', () => {
+  const stored = serializeTheme({ ...oceanTheme, pattern: { type: 'dots', tint: 'accent', opacity: 0.08, darkOpacity: 0.12 } })
+
+  it('light vars are exactly what the saved page sets in :root', () => {
+    expect(themeCssVars(stored, 'light')).toEqual(blocks(storedThemeToCSS(stored))[':root'])
+  })
+
+  it('dark vars are :root overridden by .dark', () => {
+    const b = blocks(storedThemeToCSS(stored))
+    expect(themeCssVars(stored, 'dark')).toEqual({ ...b[':root'], ...b['.dark'] })
+  })
+
+  it('pattern: false emits explicit off-values so an inline snapshot clears a stale pattern', () => {
+    const vars = themeCssVars(stored, 'light', { pattern: false })
+    expect(vars?.['--pattern-image']).toBe('none')
+    expect(vars?.['--pattern-size']).toBe('auto')
+    expect(vars?.['--pattern-position']).toBe('0 0')
   })
 })
 
@@ -105,12 +130,6 @@ describe('shadow / elevation vars', () => {
     const dark = css.split('.dark {')[1].split('}')[0]
     expect(dark).toContain('--shadow-color: color-mix(in oklch, black 50%, transparent);')
     expect(dark).not.toContain('--shadow-sm')
-  })
-
-  it('maps shadow vars in @theme inline', () => {
-    const css = generateCSS(oceanTheme)
-    const inline = css.split('@theme inline {')[1]
-    expect(inline).toContain('--shadow-md: var(--shadow-md);')
   })
 
   it('storedThemeToCSS emits the same shadow vars', () => {

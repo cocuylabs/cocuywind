@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPurpleSoftPopinsCmlwkuTheme = defineTheme({
   name: 'community-purple-soft-popins-cmlwku',
-  label: 'Purple Soft Poppins',
   _sourceName: 'Purple Soft Popins',
   category: 'Community',
   light: {

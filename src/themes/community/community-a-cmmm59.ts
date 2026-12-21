@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityACmmm59Theme = defineTheme({
   name: 'community-a-cmmm59',
-  label: 'Lumen Orbit',
   _sourceName: 'A',
   category: 'Community',
   light: {

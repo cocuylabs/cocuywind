@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const neoBrutalismTheme = defineTheme({
   name: 'neo-brutalism',
-  label: 'Neo Brutalism',
   light: {
     background:          raw('oklch(0.985 0.02 95)'),
     foreground:          raw('oklch(0.1 0 0)'),

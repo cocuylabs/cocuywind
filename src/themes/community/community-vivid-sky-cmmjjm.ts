@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityVividSkyCmmjjmTheme = defineTheme({
   name: 'community-vivid-sky-cmmjjm',
-  label: 'Vivid Sky',
   _sourceName: 'Vivid Sky',
   category: 'Community',
   light: {

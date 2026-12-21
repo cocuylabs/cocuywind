@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const quantumRoseTheme = defineTheme({
   name: 'quantum-rose',
-  label: 'Quantum Rose',
   light: {
     background:          raw('oklch(0.98 0.008 355)'),
     foreground:          raw('oklch(0.2 0.04 350)'),

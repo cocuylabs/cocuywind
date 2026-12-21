@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const candylandTheme = defineTheme({
   name: 'candyland',
-  label: 'Candyland',
   light: {
     background:          raw('oklch(0.98 0.015 350)'),
     foreground:          raw('oklch(0.25 0.06 345)'),

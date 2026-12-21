@@ -101,7 +101,7 @@ export function themeFromTweakCNItem(
 
   return {
     name:    meta?.name  ?? item.name,
-    label:   meta?.label ?? item.title,
+    _sourceName: item.title,
     styles:  { light: lightTokens, dark: darkResolved },
     fonts,
     pattern: { type: 'none' },
@@ -121,8 +121,8 @@ export function themeFromTweakCNItem(
  * // → StoredTheme ready to persist or pass to ThemeProvider
  *
  * @example
- * // With custom name/label override:
- * const stored = await fetchTweakCNTheme('catppuccin', { name: 'brand', label: 'Brand Theme' })
+ * // With a custom name:
+ * const stored = await fetchTweakCNTheme('catppuccin', { name: 'brand' })
  */
 export async function fetchTweakCNTheme(
   themeName: string,

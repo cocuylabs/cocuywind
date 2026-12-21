@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityAryzeColors2026V2CmmkfwTheme = defineTheme({
   name: 'community-aryze-colors-2026-v2-cmmkfw',
-  label: 'Aryze Colors 2026 V2',
   _sourceName: 'Aryze Colors 2026 V2 ',
   category: 'Community',
   light: {

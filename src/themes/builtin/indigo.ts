@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const indigoTheme = defineTheme({
   name: 'indigo',
-  label: 'Deep Indigo',
   light: {
     background:          'slate-50',
     foreground:          'slate-950',

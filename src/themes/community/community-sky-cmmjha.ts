@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communitySkyCmmjhaTheme = defineTheme({
   name: 'community-sky-cmmjha',
-  label: 'Sky',
   _sourceName: 'Sky',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityMangaVibeCmlr32Theme = defineTheme({
   name: 'community-manga-vibe-cmlr32',
-  label: 'Manga Vibe',
   _sourceName: 'Manga Vibe',
   category: 'Community',
   light: {

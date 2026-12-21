@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const catppuccinTheme = defineTheme({
   name: 'catppuccin',
-  label: 'Catppuccin',
   light: {
     background:          raw('oklch(0.955 0.012 272.8)'),
     foreground:          raw('oklch(0.318 0.042 283.2)'),

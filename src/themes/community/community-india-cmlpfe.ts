@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityIndiaCmlpfeTheme = defineTheme({
   name: 'community-india-cmlpfe',
-  label: 'India',
   _sourceName: 'india',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPartyRockCmlqxfTheme = defineTheme({
   name: 'community-party-rock-cmlqxf',
-  label: 'Party Rock',
   _sourceName: 'Party Rock ',
   category: 'Community',
   light: {

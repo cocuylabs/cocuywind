@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const notebookTheme = defineTheme({
   name: 'notebook',
-  label: 'Notebook',
   light: {
     background:          raw('oklch(0.985 0.005 85)'),
     foreground:          raw('oklch(0.2 0.025 80)'),

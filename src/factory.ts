@@ -60,14 +60,15 @@ function buildLightTokens(
 ): ThemeTokens {
   const surface = neutral ?? primary
   const accentColor = accent ?? secondary ?? primary
-  const primaryChip = token(primary, LIGHT_PRIMARY_SHADE)
   // Light hues (yellow, lime...) at -600 fail 3:1 against a -50 background —
-  // step the focus ring down the ladder so it stays visible (WCAG 1.4.11).
-  const ring = pickByContrast(
-    [primaryChip, token(primary, 700), token(primary, 800)],
+  // step the main button and the focus ring down the ladder so both stay
+  // visible (WCAG 1.4.11).
+  const primaryChip = pickByContrast(
+    [token(primary, LIGHT_PRIMARY_SHADE), token(primary, 700), token(primary, 800)],
     token(surface, 50),
     CONTRAST_AA_UI,
   )
+  const ring = primaryChip
   const base: ThemeTokens = {
     background:          token(surface, 50),
     foreground:          token(surface, 950),
@@ -145,7 +146,6 @@ function buildDarkTokens(
 
 export interface CreateThemeConfig {
   name: string
-  label: string
   primary: TailwindColor
   /**
    * Desaturated neutral family for backgrounds/surfaces/muted.
@@ -182,12 +182,12 @@ export interface CreateThemeConfig {
  * Easiest factory: pick color families, library picks shades intelligently.
  *
  * @example
- * createTheme({ name: 'ocean', label: 'Ocean', primary: 'blue' })
- * createTheme({ name: 'ocean', label: 'Ocean', primary: 'blue', neutral: 'slate' })
- * createTheme({ name: 'ocean', label: 'Ocean', primary: 'blue', secondary: 'teal' })
+ * createTheme({ name: 'ocean', primary: 'blue' })
+ * createTheme({ name: 'ocean', primary: 'blue', neutral: 'slate' })
+ * createTheme({ name: 'ocean', primary: 'blue', secondary: 'teal' })
  */
 export function createTheme(config: CreateThemeConfig): Theme {
-  const { name, label, primary, neutral, secondary, accent, radius, fonts, pattern, category, overrides, vividness } = config
+  const { name, primary, neutral, secondary, accent, radius, fonts, pattern, category, overrides, vividness } = config
 
   const vividnessFactor: number | undefined =
     typeof vividness === 'string' ? VIVIDNESS_PRESETS[vividness]
@@ -199,7 +199,6 @@ export function createTheme(config: CreateThemeConfig): Theme {
 
   const base = {
     name,
-    label,
     light: buildLightTokens(primary, neutral, secondary, accent, overrides?.light),
     dark:  buildDarkTokens(primary, neutral, secondary, accent, overrides?.dark),
     fonts,
@@ -246,7 +245,7 @@ export function extendTheme(
  * Use this when you want to define all tokens manually.
  *
  * @example
- * defineTheme({ name: 'brand', label: 'Brand', light: {...}, dark: {...} })
+ * defineTheme({ name: 'brand', light: {...}, dark: {...} })
  */
 export function defineTheme(theme: Theme): Theme {
   return theme

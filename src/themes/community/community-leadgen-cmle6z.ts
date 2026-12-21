@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityLeadgenCmle6zTheme = defineTheme({
   name: 'community-leadgen-cmle6z',
-  label: 'Leadgen',
   _sourceName: 'Leadgen',
   category: 'Community',
   light: {

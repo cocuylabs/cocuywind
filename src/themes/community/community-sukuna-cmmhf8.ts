@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communitySukunaCmmhf8Theme = defineTheme({
   name: 'community-sukuna-cmmhf8',
-  label: 'Sukuna',
   _sourceName: 'Sukuna',
   category: 'Community',
   light: {

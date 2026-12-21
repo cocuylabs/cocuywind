@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPalmCmlotmTheme = defineTheme({
   name: 'community-palm-cmlotm',
-  label: 'Palm',
   _sourceName: 'Palm',
   category: 'Community',
   light: {

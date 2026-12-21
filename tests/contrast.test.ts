@@ -4,6 +4,7 @@ import {
   meetsContrast,
   ensureContrast,
   ensureThemeContrast,
+  contrastReport,
   parseColorToRgb,
   relativeLuminance,
   CONTRAST_AA_TEXT,
@@ -135,7 +136,9 @@ describe('ensureContrast', () => {
 describe('ensureThemeContrast', () => {
   it('returns the same reference when nothing fails', () => {
     // oceanTheme was fixed to pass all pairs
-    expect(ensureThemeContrast(oceanTheme)).toBe(oceanTheme)
+    const { theme, adjusted } = ensureThemeContrast(oceanTheme)
+    expect(theme).toBe(oceanTheme)
+    expect(adjusted).toEqual([])
   })
 
   it('repairs failing foreground tokens without touching surfaces', () => {
@@ -143,12 +146,13 @@ describe('ensureThemeContrast', () => {
       ...oceanTheme,
       light: { ...oceanTheme.light, mutedForeground: 'slate-300' as any },
     }
-    const fixed = ensureThemeContrast(broken)
+    const { theme: fixed, adjusted } = ensureThemeContrast(broken)
     const t = resolveTokens(fixed.light)
     expect(contrastRatio(t.mutedForeground, t.muted)).toBeGreaterThanOrEqual(CONTRAST_AA_TEXT)
     // Surface untouched
     expect(fixed.light.muted).toBe(broken.light.muted)
     expect(fixed.dark).toBe(broken.dark)
+    expect(adjusted.map(a => `${a.mode}:${a.token}`)).toEqual(['light:mutedForeground'])
   })
 
   it('repairs a failing ring at 3:1', () => {
@@ -156,8 +160,48 @@ describe('ensureThemeContrast', () => {
       ...oceanTheme,
       light: { ...oceanTheme.light, ring: 'slate-200' as any },
     }
-    const t = resolveTokens(ensureThemeContrast(broken).light)
+    const t = resolveTokens(ensureThemeContrast(broken).theme.light)
     expect(contrastRatio(t.ring, t.background)).toBeGreaterThanOrEqual(CONTRAST_AA_UI)
+  })
+
+  it('lifts a main button that blends into the page to 3:1, then fixes its text', () => {
+    const broken = {
+      ...oceanTheme,
+      light: { ...oceanTheme.light, primary: 'sky-100' as any, primaryForeground: 'white' as any },
+    }
+    const { theme, adjusted } = ensureThemeContrast(broken)
+    const t = resolveTokens(theme.light)
+    expect(contrastRatio(t.primary, t.background)).toBeGreaterThanOrEqual(CONTRAST_AA_UI)
+    expect(contrastRatio(t.primaryForeground, t.primary)).toBeGreaterThanOrEqual(CONTRAST_AA_TEXT)
+    expect(adjusted[0]).toMatchObject({ mode: 'light', token: 'primary' })
+  })
+
+  it('leaves the button alone with { button: false }', () => {
+    const broken = { ...oceanTheme, light: { ...oceanTheme.light, primary: 'sky-100' as any } }
+    const { theme } = ensureThemeContrast(broken, { button: false })
+    expect(theme.light.primary).toBe('sky-100')
+  })
+})
+
+describe('contrastReport', () => {
+  it('lists text, ring and button pairs per mode', () => {
+    const report = contrastReport(oceanTheme)
+    expect(report.light.map(p => `${p.fg}/${p.bg}`)).toContain('primary/background')
+    expect(report.light).toHaveLength(10)
+    expect(report.passes).toEqual({ light: true, dark: true })
+  })
+
+  it('flags a failing pair with its ratio', () => {
+    const broken = { ...oceanTheme, dark: { ...oceanTheme.dark, mutedForeground: oceanTheme.dark.muted } }
+    const report = contrastReport(broken)
+    const muted = report.dark.find(p => p.fg === 'mutedForeground')
+    expect(muted).toMatchObject({ passes: false, required: CONTRAST_AA_TEXT })
+    expect(muted?.ratio).toBeCloseTo(1)
+    expect(report.passes).toEqual({ light: true, dark: false })
+  })
+
+  it('reads #rgba shorthand', () => {
+    expect(contrastRatio('#FFFF', '#000')).toBeCloseTo(21)
   })
 })
 

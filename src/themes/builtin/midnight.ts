@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const midnightTheme = defineTheme({
   name: 'midnight',
-  label: 'Midnight',
   light: {
     background:          'slate-100',
     foreground:          'slate-950',

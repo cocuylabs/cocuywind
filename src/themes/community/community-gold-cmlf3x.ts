@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityGoldCmlf3xTheme = defineTheme({
   name: 'community-gold-cmlf3x',
-  label: 'Gold',
   _sourceName: 'Gold?',
   category: 'Community',
   light: {

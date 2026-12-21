@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const retroArcadeTheme = defineTheme({
   name: 'retro-arcade',
-  label: 'Retro Arcade',
   light: {
     background:          raw('oklch(0.12 0.02 280)'),
     foreground:          raw('oklch(0.95 0.05 115)'),

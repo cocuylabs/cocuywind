@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityDibyOrangeCmlhrvTheme = defineTheme({
   name: 'community-diby-orange-cmlhrv',
-  label: 'Diby Orange',
   _sourceName: 'Diby Orange',
   category: 'Community',
   light: {

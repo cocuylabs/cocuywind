@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPolarisCmmr3sTheme = defineTheme({
   name: 'community-polaris-cmmr3s',
-  label: 'Polaris',
   _sourceName: 'Polaris',
   category: 'Community',
   light: {

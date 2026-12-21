@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const caffeineTheme = defineTheme({
   name: 'caffeine',
-  label: 'Caffeine',
   light: {
     background:          raw('oklch(0.975 0.008 72)'),
     foreground:          raw('oklch(0.18 0.025 65)'),

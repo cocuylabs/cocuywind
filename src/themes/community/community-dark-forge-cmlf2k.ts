@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityDarkForgeCmlf2kTheme = defineTheme({
   name: 'community-dark-forge-cmlf2k',
-  label: 'Dark Forge',
   _sourceName: 'Dark Forge',
   category: 'Community',
   light: {

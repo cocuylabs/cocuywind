@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityMetaMaskGeistCmlf9rTheme = defineTheme({
   name: 'community-meta-mask-geist-cmlf9r',
-  label: 'Meta Mask Geist',
   _sourceName: 'Meta Mask Geist',
   category: 'Community',
   light: {

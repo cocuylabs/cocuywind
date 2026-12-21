@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityCarbonEmberCmlf2hTheme = defineTheme({
   name: 'community-carbon-ember-cmlf2h',
-  label: 'Carbon Ember',
   _sourceName: 'Carbon Ember',
   category: 'Community',
   light: {

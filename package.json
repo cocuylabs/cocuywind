@@ -1,7 +1,12 @@
 {
   "name": "cocuywind",
-  "version": "0.1.0",
-  "description": "Tailwind v4 theme library — standardized theming across multi-app patterns",
+  "version": "0.2.0",
+  "description": "Tailwind v4 theme library \u2014 standardized theming across multi-app patterns",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cocuylabs/cocuywind.git"
+  },
   "type": "module",
   "exports": {
     ".": {
@@ -32,10 +37,29 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm build",
-    "release": "pnpm build && git add . && git commit -m \"Release v$npm_config_version\" && git push"
+    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build",
+    "release": "echo \"Release: pnpm version <patch|minor|major> && git push --follow-tags \u2014 CI publishes the tag to npm.\"",
+    "contrast:snapshot": "UPDATE_CONTRAST=1 vitest run tests/contrast-snapshot.test.ts",
+    "prepare": "husky"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "@radix-ui/react-select": "^2.1.2"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "@radix-ui/react-select": {
+      "optional": true
+    }
   },
   "devDependencies": {
+    "@radix-ui/react-select": "^2.1.2",
     "@tailwindcss/vite": "^4.0.7",
     "@types/react": "^18.3.0",
     "@types/react-dom": "^18.3.7",
@@ -50,17 +74,6 @@
     "vite": "^5.4.21",
     "vitest": "^2.1.0"
   },
-  "dependencies": {
-    "@radix-ui/react-select": "^2.1.2"
-  },
-  "peerDependencies": {
-    "react": ">=18"
-  },
-  "peerDependenciesMeta": {
-    "react": {
-      "optional": true
-    }
-  },
   "keywords": [
     "tailwind",
     "theme",
@@ -69,5 +82,5 @@
     "shadcn",
     "oklch"
   ],
-  "license": "MIT"
+  "packageManager": "pnpm@10.32.1"
 }

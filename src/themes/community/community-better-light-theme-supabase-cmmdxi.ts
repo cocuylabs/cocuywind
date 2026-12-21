@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityBetterLightThemeSupabaseCmmdxiTheme = defineTheme({
   name: 'community-better-light-theme-supabase-cmmdxi',
-  label: 'Better Light Theme Supabase',
   _sourceName: 'Better Light Theme Supabase',
   category: 'Community',
   light: {

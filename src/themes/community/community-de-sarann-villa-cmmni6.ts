@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityDeSarannVillaCmmni6Theme = defineTheme({
   name: 'community-de-sarann-villa-cmmni6',
-  label: 'De Sarann Villa',
   _sourceName: 'De Sarann Villa',
   category: 'Community',
   light: {

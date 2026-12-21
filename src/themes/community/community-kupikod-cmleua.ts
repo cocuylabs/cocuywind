@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityKupikodCmleuaTheme = defineTheme({
   name: 'community-kupikod-cmleua',
-  label: 'Kupikod',
   _sourceName: 'Kupikod',
   category: 'Community',
   light: {

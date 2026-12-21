@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityAutoblogCmlpf8Theme = defineTheme({
   name: 'community-autoblog-cmlpf8',
-  label: 'Autoblog',
   _sourceName: 'autoblog',
   category: 'Community',
   light: {

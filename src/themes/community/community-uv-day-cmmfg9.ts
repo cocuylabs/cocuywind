@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityUvDayCmmfg9Theme = defineTheme({
   name: 'community-uv-day-cmmfg9',
-  label: 'Uv Day',
   _sourceName: 'uv day',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityBainDesignSystemCmm5y6Theme = defineTheme({
   name: 'community-bain-design-system-cmm5y6',
-  label: 'Bain Design System',
   _sourceName: 'Bain Design System',
   category: 'Community',
   light: {

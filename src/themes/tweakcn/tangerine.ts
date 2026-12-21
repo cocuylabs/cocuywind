@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const tangerineTheme = defineTheme({
   name: 'tangerine',
-  label: 'Tangerine',
   light: {
     background:          raw('oklch(0.985 0.012 70)'),
     foreground:          raw('oklch(0.22 0.05 55)'),

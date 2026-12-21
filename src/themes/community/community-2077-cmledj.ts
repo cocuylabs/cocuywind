@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const community2077CmledjTheme = defineTheme({
   name: 'community-2077-cmledj',
-  label: '2077',
   _sourceName: '2077',
   category: 'Community',
   light: {

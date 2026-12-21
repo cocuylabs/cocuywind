@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPorfolioThemeCmler0Theme = defineTheme({
   name: 'community-porfolio-theme-cmler0',
-  label: 'Portfolio Theme',
   _sourceName: 'Porfolio theme',
   category: 'Community',
   light: {

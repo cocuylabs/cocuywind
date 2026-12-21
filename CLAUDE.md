@@ -11,15 +11,18 @@ Next.js Dashboard
   └── db.save(stored)
 
 Database
-  └── stores StoredTheme JSON (always resolved CSS values, no library dep needed)
+  └── stores StoredTheme JSON (always resolved CSS values)
 
 Derived Apps (Astro QR menu, React storefront, etc.)
-  └── stored = await db.getTheme(id)
-  └── css = storedThemeToCSS(stored)   ← no deserialization, no library dep needed
+  └── stored = parseStoredTheme(row.style)   ← validates, null → default theme
+  └── css = storedThemeToCSS(stored)         ← built on themeCssVars, '' if invalid
   └── <style set:html={css} />
+
+Live preview (admin)
+  └── themeCssVars(serializeTheme(theme), mode, { pattern }) → inline vars
 ```
 
-The library is the shared contract. Consumer apps (Astro, etc.) never need it as a runtime dep — `StoredTheme` is always pre-resolved CSS.
+The library is the shared contract. `StoredTheme` is pre-resolved CSS, but a dashboard user writes it and a public page puts it inside `<style>`, so it only reaches CSS through `storedThemeToCSS` / `themeCssVars`, which validate every value. Published to npm (`dist/` is not in git); consumers pin the exact version — see `CONSUMING.md` → Versions.
 
 ---
 
@@ -36,7 +39,8 @@ The library is the shared contract. Consumer apps (Astro, etc.) never need it as
 **Commands:**
 ```sh
 pnpm build          # tsup → dist/
-pnpm test           # vitest run (all 153 tests)
+pnpm test           # vitest run
+pnpm contrast:snapshot  # regenerate THEME_CONTRAST after adding/changing a theme
 pnpm sync:tweakcn   # fetch new TweakCN themes (skips existing)
 pnpm test:watch     # vitest watch
 pnpm typecheck      # tsc --noEmit
@@ -70,7 +74,9 @@ src/
 ├── index.ts             # Core barrel export
 ├── types.ts             # All shared types
 ├── colors.ts            # 244-entry Tailwind v4 oklch lookup table
-├── generate.ts          # generateCSS, storedThemeToCSS, resolveTokens
+├── tokens.ts            # TOKEN_TO_CSS_VAR, resolveTokens, generateThemeVariables
+├── generate.ts          # themeCssVars (the one theme → CSS map), storedThemeToCSS, generateCSS, TAILWIND_THEME_BRIDGE
+├── labels.ts            # THEME_LABELS, themeLabel() — the only place theme names live
 ├── factory.ts           # createTheme, extendTheme, defineTheme
 ├── serialize.ts         # serializeTheme, deserializeTheme (re-exports storedThemeToCSS)
 ├── fonts.ts             # FONTS constants (32 entries), FONT_ADJUSTMENTS, googleFontsUrl
@@ -154,7 +160,7 @@ Keys are **camelCase** in TypeScript. `generate.ts` maps them to `--kebab-case` 
 | Purpose | In-memory, for CSS generation | DB persistence, for rendering |
 | Color values | `ColorToken` (may be TailwindToken refs) | `ResolvedTokens` (always CSS strings) |
 | Color format | camelCase keys | camelCase keys |
-| Metadata | `name`, `label`, `light`, `dark`, `fonts?`, `pattern?`, `radius?` | Same + `styles.light`, `styles.dark`, `_source?`, `_presetName?`, `_generatorConfig?` |
+| Metadata | `name`, `light`, `dark`, `fonts?`, `pattern?`, `radius?` | Same + `styles.light`, `styles.dark`, `_source?`, `_presetName?`, `_generatorConfig?` |
 
 `serializeTheme(theme)` → `StoredTheme` (resolves all tokens).
 `deserializeTheme(stored)` → `Theme` (stored CSS strings pass through `resolveColor` unchanged).
@@ -163,40 +169,13 @@ Keys are **camelCase** in TypeScript. `generate.ts` maps them to `--kebab-case` 
 
 ## CSS Generation
 
-### generateCSS(theme: Theme) — outputs three blocks:
+### themeCssVars → storedThemeToCSS → generateCSS
 
-```css
-:root {
-  --background: oklch(1 0 0);
-  --primary: oklch(0.623 0.214 259.815);
-  /* ... all 19 color vars ... */
-  --radius: 0.5rem;
-  --font-body: 'Inter', system-ui, sans-serif;   /* when body font is set */
-  --font-sans: var(--font-body);                 /* always when body font is set */
-  --font-heading: 'Playfair Display', Georgia, serif; /* when heading font is set */
-  --font-body-scale: 1.15;                       /* unitless, only when font has adjustment */
-  --font-body-tracking: 0.02em;                  /* only when font has adjustment */
-  --font-heading-scale: 1.2;                     /* unitless, only when font has adjustment */
-  --font-heading-tracking: 0.06em;               /* only when font has adjustment */
-}
-:root { font-family: var(--font-body); }         /* only when body font is set */
-h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, inherit); } /* always emitted */
-.dark {
-  --background: oklch(0.145 0 0);
-  /* ... dark overrides ... */
-}
-@theme inline {
-  --color-background: var(--background);
-  --color-primary: var(--primary);
-  /* ... maps all 19 → Tailwind utility classes ... */
-  --font-sans: var(--font-body);      /* powers Tailwind font-sans utility */
-  --font-heading: var(--font-heading);
-  --radius-sm: calc(var(--radius) - 4px);
-  --radius-md: var(--radius);
-  --radius-lg: calc(var(--radius) + 4px);
-  --radius-xl: calc(var(--radius) + 8px);
-}
-```
+`themeCssVars(stored, mode, { pattern })` returns every CSS var for one mode: the 19 tokens, `--radius` + `--radius-sm/md/lg/xl`, font vars (+ scale/tracking from `FONT_ADJUSTMENTS`), `--pattern-image/-size/-position` (explicit off-values when `pattern: false`), `--bg-image`, `--shadow-color` + scale. Returns `null` when `validateStoredTheme` fails.
+
+`storedThemeToCSS(stored)` writes `:root { light vars }`, the font-family rules, `.dark { keys that differ }` and the high-contrast media block; `''` when invalid. `generateCSS(theme)` = `storedThemeToCSS(serializeTheme(theme))`.
+
+There is no `@theme` block in the runtime CSS — `TAILWIND_THEME_BRIDGE` is the build-time `@theme inline` mapping consumers put in their compiled stylesheet.
 
 ### storedThemeToCSS(stored: StoredTheme) — same output but from `StoredTheme`
 
@@ -242,13 +221,13 @@ Dark mode uses the **primary color family** for all background/surface tokens so
 
 ```typescript
 // Chromatic look — all surfaces use primary hue (default)
-createTheme({ name: 'ocean', label: 'Ocean', primary: 'blue' })
+createTheme({ name: 'ocean', primary: 'blue' })
 
 // Traditional look — neutral surfaces, primary interactive elements only
-createTheme({ name: 'ocean', label: 'Ocean', primary: 'blue', neutral: 'slate' })
+createTheme({ name: 'ocean', primary: 'blue', neutral: 'slate' })
 
 // Custom secondary accent
-createTheme({ name: 'brand', label: 'Brand', primary: 'violet', secondary: 'teal' })
+createTheme({ name: 'brand', primary: 'violet', secondary: 'teal' })
 ```
 
 Internally: `surface = neutral ?? primary`. When `neutral` is provided it controls all background/surface tokens (`background`, `card`, `popover`, `muted`, `border`, `input`) as well as text tokens. When omitted, primary drives both.
@@ -294,7 +273,7 @@ Use `TailwindToken` refs via `createTheme()`:
 ```typescript
 import { createTheme } from '../../factory.js'
 export const oceanTheme = createTheme({
-  name: 'ocean', label: 'Ocean Blue',
+  name: 'ocean',
   primary: 'blue', neutral: 'slate',
   radius: '0.5rem',
 })
@@ -308,7 +287,7 @@ Use `raw()` oklch values, include attribution comment:
 import { raw } from '../../types.js'
 import { defineTheme } from '../../factory.js'
 export const catppuccinTheme = defineTheme({
-  name: 'catppuccin', label: 'Catppuccin',
+  name: 'catppuccin',
   light: {
     background: raw('oklch(0.95 0.01 245)'),
     primary: raw('oklch(0.62 0.19 263)'),
@@ -361,11 +340,11 @@ Exported as `SHADOW_COLOR` and `SHADOW_SCALE` from `src/generate.ts`.
 
 ## Accessibility
 
-- `src/contrast.ts` — WCAG 2.2 utilities: `contrastRatio(a, b)`, `meetsContrast(fg, bg, ratio?)`, `ensureContrast(fg, bg, ratio?)` (adjusts OKLCH lightness, preserving hue/chroma; reduces chroma only as a last resort), `ensureThemeContrast(theme, opts?)` (repairs foreground tokens + ring, never surfaces), and constants `CONTRAST_AA_TEXT` (4.5), `CONTRAST_AA_LARGE_TEXT`/`CONTRAST_AA_UI` (3). Parses oklch/hex/rgb/hsl; returns NaN/no-op on `var()` refs.
+- `src/contrast.ts` — WCAG 2.2 utilities: `contrastRatio(a, b)`, `meetsContrast(fg, bg, ratio?)`, `ensureContrast(fg, bg, ratio?)` (adjusts OKLCH lightness, preserving hue/chroma; reduces chroma only as a last resort), `contrastReport(theme, opts?)` (every pair with its ratio: 8 text pairs at 4.5:1, ring and main button vs background at 3:1), `ensureThemeContrast(theme, opts?)` → `{ theme, adjusted }` (repairs foregrounds, ring and — unless `{ button: false }` — `primary`; never surfaces), and constants `CONTRAST_AA_TEXT` (4.5), `CONTRAST_AA_LARGE_TEXT`/`CONTRAST_AA_UI` (3). Parses oklch/hex/rgb/hsl; returns NaN/no-op on `var()` refs.
 - `createTheme` picks contrast-safe shades: `primaryForeground` walks white → primary-950 → black; light `mutedForeground` walks -600/-700/-800 against `muted`; dark walks -300/-200/-100; light `ring` walks -600/-700/-800 to hold 3:1 against the background.
 - `adjustVividness(theme, factor, options?)` applies `ensureThemeContrast` by default after scaling — pass `{ contrastFloor: false }` to opt out.
 - Both emitters append `@media (forced-colors: active), (prefers-contrast: more)` that sets `--pattern-image`/`--bg-image` to `none`.
-- `tests/contrast-themes.test.ts` sweeps every theme: builtin + claude must pass AA; tweakcn failures are frozen in a known-failures list (exact ports — flag, don't fix); community themes are not asserted (run them through `ensureThemeContrast` before use).
+- `tests/contrast-themes.test.ts`: builtin + claude must pass every `contrastReport` pair. tweakcn (exact ports) and community results are data: `THEME_CONTRAST` (`src/themes/contrast.generated.json`, `pnpm contrast:snapshot`; `tests/contrast-snapshot.test.ts` fails when stale). Every catalog theme must also pass `validateStoredTheme` (`tests/serialize.test.ts`).
 
 ---
 
@@ -443,10 +422,9 @@ Style layers (fonts, patterns, radius) are **independent of palette selection** 
 
 `onChange` fires a `Theme` object on every state change — pass through `serializeTheme()` before saving to DB.
 
-`locale` / `labels` — pass translated label maps for i18n display of preset theme names:
+`locale` picks the display names (`themeLabel(name, locale)`, from `src/i18n/theme-labels.*.json`); `labels` overrides them per locale:
 ```tsx
-import { themeLabelsEs, themeLabelsPt } from 'cocuywind'
-<ThemePicker locale="es" labels={{ es: themeLabelsEs, pt: themeLabelsPt }} ... />
+<ThemePicker locale="es" ... />
 ```
 
 ---
@@ -511,7 +489,9 @@ Currently 207 tests across 12 files.
 
 1. **`StoredTheme.styles` always has resolved CSS strings** — never TailwindToken refs. This is enforced by `serializeTheme` calling `resolveTokens`.
 
-2. **Consumer apps never need `cocuywind` as a runtime dep** — `storedThemeToCSS(stored)` only does string formatting, no color resolution.
+2. **Stored themes reach CSS only through `themeCssVars`** — it validates first (`validateStoredTheme`: shapes, never a blocklist). `storedThemeToCSS` and any preview are built on it; never format a `StoredTheme` into CSS anywhere else.
+
+2b. **Theme names live only in `src/i18n/theme-labels.*.json`** — no `label` on themes; every theme name has an entry in all three files (tested).
 
 3. **`types` export condition before `import`/`require`** in `package.json` — esbuild error if reversed.
 
@@ -550,7 +530,7 @@ const stored = await fetchTweakCNTheme('new-theme')
 // src/themes/builtin/new-theme.ts
 import { createTheme } from '../../factory.js'
 export const newTheme = createTheme({
-  name: 'new-theme', label: 'New Theme',
+  name: 'new-theme',
   primary: 'violet', neutral: 'zinc',
   radius: '0.5rem',
 })

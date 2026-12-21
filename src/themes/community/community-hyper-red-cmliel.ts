@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityHyperRedCmlielTheme = defineTheme({
   name: 'community-hyper-red-cmliel',
-  label: 'Hyper Red',
   _sourceName: 'Hyper red',
   category: 'Community',
   light: {

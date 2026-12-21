@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const candyTheme = defineTheme({
   name: 'candy',
-  label: 'Candy',
   light: {
     background:          'pink-50',
     foreground:          'pink-950',

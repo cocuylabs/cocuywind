@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityWoodforge9CmmhugTheme = defineTheme({
   name: 'community-woodforge-9-cmmhug',
-  label: 'Woodforge 9',
   _sourceName: 'WoodForge 9',
   category: 'Community',
   light: {

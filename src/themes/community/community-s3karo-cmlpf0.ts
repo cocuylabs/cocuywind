@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityS3karoCmlpf0Theme = defineTheme({
   name: 'community-s3karo-cmlpf0',
-  label: 'S3karo',
   _sourceName: 's3karo',
   category: 'Community',
   light: {

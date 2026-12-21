@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityCwhLearningCmlpfaTheme = defineTheme({
   name: 'community-cwh-learning-cmlpfa',
-  label: 'Cwh Learning',
   _sourceName: 'cwh-learning',
   category: 'Community',
   light: {

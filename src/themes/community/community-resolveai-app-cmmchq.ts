@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityResolveaiAppCmmchqTheme = defineTheme({
   name: 'community-resolveai-app-cmmchq',
-  label: 'Resolveai App',
   _sourceName: 'ResolveAI App',
   category: 'Community',
   light: {

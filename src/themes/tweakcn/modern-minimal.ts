@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const modernMinimalTheme = defineTheme({
   name: 'modern-minimal',
-  label: 'Modern Minimal',
   light: {
     background:          raw('oklch(1 0 0)'),
     foreground:          raw('oklch(0.145 0 0)'),

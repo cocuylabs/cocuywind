@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityMCmlgp0Theme = defineTheme({
   name: 'community-m-cmlgp0',
-  label: 'Echo Canyon',
   _sourceName: 'm',
   category: 'Community',
   light: {

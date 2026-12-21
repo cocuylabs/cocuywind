@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityV2CmlofgTheme = defineTheme({
   name: 'community-v2-cmlofg',
-  label: 'Ivory Studio',
   _sourceName: 'v2',
   category: 'Community',
   light: {

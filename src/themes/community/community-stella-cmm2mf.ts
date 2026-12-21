@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityStellaCmm2mfTheme = defineTheme({
   name: 'community-stella-cmm2mf',
-  label: 'Stella',
   _sourceName: 'Stella',
   category: 'Community',
   light: {

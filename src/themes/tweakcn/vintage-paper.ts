@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const vintagePaperTheme = defineTheme({
   name: 'vintage-paper',
-  label: 'Vintage Paper',
   light: {
     background:          raw('oklch(0.968 0.018 85)'),
     foreground:          raw('oklch(0.22 0.035 75)'),

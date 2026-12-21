@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityRetroCmm2d5Theme = defineTheme({
   name: 'community-retro-cmm2d5',
-  label: 'Retro',
   _sourceName: 'retro',
   category: 'Community',
   light: {

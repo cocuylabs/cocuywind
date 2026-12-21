@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityEsswCmmphmTheme = defineTheme({
   name: 'community-essw-cmmphm',
-  label: 'Essw',
   _sourceName: 'essw',
   category: 'Community',
   light: {

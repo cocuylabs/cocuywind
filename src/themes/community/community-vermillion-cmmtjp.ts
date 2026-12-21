@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityVermillionCmmtjpTheme = defineTheme({
   name: 'community-vermillion-cmmtjp',
-  label: 'Vermillion',
   _sourceName: 'Vermillion',
   category: 'Community',
   light: {

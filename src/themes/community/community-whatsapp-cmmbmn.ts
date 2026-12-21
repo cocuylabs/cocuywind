@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityWhatsappCmmbmnTheme = defineTheme({
   name: 'community-whatsapp-cmmbmn',
-  label: 'Whatsapp',
   _sourceName: 'Whatsapp',
   category: 'Community',
   light: {

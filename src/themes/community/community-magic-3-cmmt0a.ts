@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityMagic3Cmmt0aTheme = defineTheme({
   name: 'community-magic-3-cmmt0a',
-  label: 'Magic 3',
   _sourceName: 'Magic 3',
   category: 'Community',
   light: {

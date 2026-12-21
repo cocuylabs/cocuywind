@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityBesoColorsCmlthoTheme = defineTheme({
   name: 'community-beso-colors-cmltho',
-  label: 'Beso Colors',
   _sourceName: 'beso-colors',
   category: 'Community',
   light: {

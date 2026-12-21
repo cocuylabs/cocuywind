@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityTerminalCmll24Theme = defineTheme({
   name: 'community-terminal-cmll24',
-  label: 'Terminal',
   _sourceName: 'Terminal',
   category: 'Community',
   light: {

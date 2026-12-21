@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const sunsetTheme = defineTheme({
   name: 'sunset',
-  label: 'Sunset Orange',
   light: {
     background:          'orange-50',
     foreground:          'orange-950',

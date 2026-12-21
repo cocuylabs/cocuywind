@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const t3ChatTheme = defineTheme({
   name: 't3-chat',
-  label: 'T3 Chat',
   light: {
     background:          raw('oklch(0.985 0.002 247.839)'),
     foreground:          raw('oklch(0.208 0.042 265.755)'),

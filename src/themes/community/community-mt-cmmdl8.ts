@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityMtCmmdl8Theme = defineTheme({
   name: 'community-mt-cmmdl8',
-  label: 'Nimbus Circuit',
   _sourceName: 'Mt',
   category: 'Community',
   light: {

@@ -66,7 +66,7 @@ function srgbChannelToLinear(v: number): number {
 function hexToLinearRgb(value: string): Rgb | null {
   const hex = value.trim().replace(/^#/, '')
   let r: number, g: number, b: number
-  if (/^[0-9a-f]{3}$/i.test(hex)) {
+  if (/^[0-9a-f]{3}([0-9a-f])?$/i.test(hex)) {
     r = parseInt(hex[0] + hex[0], 16)
     g = parseInt(hex[1] + hex[1], 16)
     b = parseInt(hex[2] + hex[2], 16)
@@ -249,7 +249,7 @@ export function ensureContrast(fg: string, bg: string, ratio: number = CONTRAST_
   return darkBg ? 'oklch(1 0 0)' : 'oklch(0 0 0)'
 }
 
-// ─── Theme-level contrast floor ───────────────────────────────────────────────
+// ─── Theme-level contrast ─────────────────────────────────────────────────────
 
 /** Foreground token → the background token it must read against */
 const THEME_TEXT_PAIRS: [keyof ThemeTokens, keyof ThemeTokens][] = [
@@ -263,53 +263,113 @@ const THEME_TEXT_PAIRS: [keyof ThemeTokens, keyof ThemeTokens][] = [
   ['destructiveForeground', 'destructive'],
 ]
 
-export interface ContrastFloorOptions {
+export type ContrastMode = 'light' | 'dark'
+
+export interface ContrastOptions {
   /** Ratio for text pairs (foreground-on-surface tokens). Default 4.5 (AA body text). */
   textRatio?: number
-  /** Ratio for the focus ring against the background. Default 3 (AA non-text). */
+  /** Ratio for non-text pairs: ring and main button against the background. Default 3 (AA UI). */
   uiRatio?: number
+  /** Check (and repair) the main button — `primary` against `background`. Default true. */
+  button?: boolean
+}
+
+export interface ContrastPair {
+  fg: keyof ThemeTokens
+  bg: keyof ThemeTokens
+  ratio: number
+  required: number
+  passes: boolean
+}
+
+export interface ContrastReport {
+  light: ContrastPair[]
+  dark: ContrastPair[]
+  passes: Record<ContrastMode, boolean>
+}
+
+export interface ContrastAdjustment {
+  mode: ContrastMode
+  token: keyof ThemeTokens
+  from: string
+  to: string
+}
+
+export interface ContrastRepair {
+  /** The same object as the input when nothing needed fixing */
+  theme: Theme
+  adjusted: ContrastAdjustment[]
+}
+
+function pairsFor(options?: ContrastOptions): { fg: keyof ThemeTokens; bg: keyof ThemeTokens; required: number }[] {
+  const textRatio = options?.textRatio ?? CONTRAST_AA_TEXT
+  const uiRatio = options?.uiRatio ?? CONTRAST_AA_UI
+  const pairs = THEME_TEXT_PAIRS.map(([fg, bg]) => ({ fg, bg, required: textRatio }))
+  pairs.push({ fg: 'ring', bg: 'background', required: uiRatio })
+  if (options?.button !== false) pairs.push({ fg: 'primary', bg: 'background', required: uiRatio })
+  return pairs
+}
+
+function reportMode(tokens: ThemeTokens, options?: ContrastOptions): ContrastPair[] {
+  return pairsFor(options).map(({ fg, bg, required }) => {
+    const ratio = contrastRatio(resolveColor(tokens[fg]), resolveColor(tokens[bg]))
+    return { fg, bg, ratio, required, passes: !Number.isNaN(ratio) && ratio >= required }
+  })
 }
 
 /**
- * Repair a theme's foreground tokens so every text pair meets WCAG contrast.
- *
- * Only foreground tokens (and `ring`) are touched — surfaces keep the design's
- * intent. Each failing foreground gets its OKLCH lightness adjusted via
- * `ensureContrast`; passing tokens are returned unchanged (still TailwindToken
- * refs if they were). Unparseable colors are left alone.
- *
- * @example ensureThemeContrast(adjustVividness(theme, 1.3))
+ * Every pair a theme must meet, with its ratio, in both modes: the eight text
+ * pairs (4.5:1), the focus ring and the main button (`primary`) against the
+ * background (3:1). An unparseable color counts as failing.
  */
-export function ensureThemeContrast(theme: Theme, options?: ContrastFloorOptions): Theme {
-  const textRatio = options?.textRatio ?? CONTRAST_AA_TEXT
-  const uiRatio = options?.uiRatio ?? CONTRAST_AA_UI
+export function contrastReport(theme: Theme, options?: ContrastOptions): ContrastReport {
+  const light = reportMode(theme.light, options)
+  const dark = reportMode(theme.dark, options)
+  return {
+    light,
+    dark,
+    passes: { light: light.every(p => p.passes), dark: dark.every(p => p.passes) },
+  }
+}
 
-  function repair(tokens: ThemeTokens): ThemeTokens {
-    const result = { ...tokens }
-    let changed = false
-    for (const [fgKey, bgKey] of THEME_TEXT_PAIRS) {
-      const fg = resolveColor(tokens[fgKey])
-      const bg = resolveColor(tokens[bgKey])
-      const fixed = ensureContrast(fg, bg, textRatio)
+/**
+ * Repair a theme so every pair in `contrastReport` passes, and say what moved.
+ *
+ * Surfaces keep the design's intent: only foreground tokens, `ring` and — for
+ * the button pair — `primary` change, by OKLCH lightness (hue kept). `primary`
+ * is fixed first so `primaryForeground` is then checked against the new
+ * button colour. Passing tokens are returned unchanged (still TailwindToken
+ * refs if they were); unparseable colours are left alone.
+ *
+ * @example const { theme, adjusted } = ensureThemeContrast(adjustVividness(base, 1.3))
+ */
+export function ensureThemeContrast(theme: Theme, options?: ContrastOptions): ContrastRepair {
+  const adjusted: ContrastAdjustment[] = []
+  const pairs = pairsFor(options)
+  const ordered = [
+    ...pairs.filter(p => p.fg === 'primary'),
+    ...pairs.filter(p => p.fg !== 'primary'),
+  ]
+
+  function repair(tokens: ThemeTokens, mode: ContrastMode): ThemeTokens {
+    let result = tokens
+    for (const { fg: fgKey, bg: bgKey, required } of ordered) {
+      const fg = resolveColor(result[fgKey])
+      const bg = resolveColor(result[bgKey])
+      const fixed = ensureContrast(fg, bg, required)
       if (fixed !== fg) {
+        if (result === tokens) result = { ...tokens }
         result[fgKey] = raw(fixed)
-        changed = true
+        adjusted.push({ mode, token: fgKey, from: fg, to: fixed })
       }
     }
-    const ring = resolveColor(tokens.ring)
-    const bg = resolveColor(tokens.background)
-    const fixedRing = ensureContrast(ring, bg, uiRatio)
-    if (fixedRing !== ring) {
-      result.ring = raw(fixedRing)
-      changed = true
-    }
-    return changed ? result : tokens
+    return result
   }
 
-  const light = repair(theme.light)
-  const dark = repair(theme.dark)
-  if (light === theme.light && dark === theme.dark) return theme
-  return { ...theme, light, dark }
+  const light = repair(theme.light, 'light')
+  const dark = repair(theme.dark, 'dark')
+  if (adjusted.length === 0) return { theme, adjusted }
+  return { theme: { ...theme, light, dark }, adjusted }
 }
 
 /** Linear sRGB → OKLCH (inverse of oklchToLinearRgb) */

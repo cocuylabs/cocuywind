@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityClaudeRenkPaletiV10Cmm9i1Theme = defineTheme({
   name: 'community-claude-renk-paleti-v1-0-cmm9i1',
-  label: 'Claude Renk Paleti V1.0',
   _sourceName: 'Claude Renk Paleti v1.0',
   category: 'Community',
   light: {

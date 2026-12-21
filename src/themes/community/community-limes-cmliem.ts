@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityLimesCmliemTheme = defineTheme({
   name: 'community-limes-cmliem',
-  label: 'Limes',
   _sourceName: 'Limes',
   category: 'Community',
   light: {

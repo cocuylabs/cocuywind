@@ -65,9 +65,6 @@ Built for the dashboard → DB → derived app flow: a Next.js dashboard where u
                             │    --font-sans: 'Inter', …;    │
                             │  }                             │
                             │  .dark { --background: … }     │
-                            │  @theme inline {               │
-                            │    --color-primary: var(…);    │
-                            │  }                             │
                             └────────────────────────────────┘
 ```
 
@@ -109,14 +106,7 @@ npm install cocuywind
 yarn add cocuywind
 ```
 
-Installing from a Git remote works the same way — only `dist/` is published:
-
-```jsonc
-// package.json
-"dependencies": {
-  "cocuywind": "github:cocuylabs/cocuywind#main"
-}
-```
+Pin the exact version (`"cocuywind": "0.2.0"`) and keep every app that renders the same stored theme on the same version. `cocuywind/react` also needs `@radix-ui/react-select` (optional peer).
 
 ---
 
@@ -214,8 +204,7 @@ A `Theme` has 19 shadcn/ui-compatible color tokens in both `light` and `dark`, p
 
 ```typescript
 interface Theme {
-  name: string          // machine key: "ocean"
-  label: string         // display: "Ocean Blue"
+  name: string          // machine key: "ocean" — display name via themeLabel(name, locale)
   light: ThemeTokens    // 19 color tokens
   dark: ThemeTokens     // 19 color tokens
   fonts?: {
@@ -254,7 +243,8 @@ export const themeCSS = generateCSS(oceanTheme)
 /* app/globals.css */
 @import "tailwindcss";
 
-/* paste the output of generateCSS() here, or inject it dynamically */
+/* paste the output of generateCSS() here (or inject it at runtime),
+   plus TAILWIND_THEME_BRIDGE so Tailwind maps the vars to utilities */
 :root {
   --background: oklch(0.984 0.003 247.858);
   --primary: oklch(0.623 0.214 259.815);
@@ -327,7 +317,7 @@ export function ThemeToggle() {
     <div>
       <select value={theme.name} onChange={e => setTheme(e.target.value)}>
         {availableThemes.map(t => (
-          <option key={t.name} value={t.name}>{t.label}</option>
+          <option key={t.name} value={t.name}>{themeLabel(t.name)}</option>
         ))}
       </select>
       <button onClick={() => setMode(mode === 'dark' ? 'light' : 'dark')}>
@@ -395,7 +385,6 @@ import { createTheme, FONTS } from 'cocuywind'
 
 const brandTheme = createTheme({
   name: 'brand',
-  label: 'Brand',
   primary: 'violet',    // any TailwindColor
   neutral: 'slate',     // drives backgrounds, surfaces, muted
   radius: '0.75rem',
@@ -419,7 +408,6 @@ Available `TailwindColor` values: `slate` `gray` `zinc` `neutral` `stone` `red` 
 import { extendTheme, oceanTheme, FONTS } from 'cocuywind'
 
 const myOcean = extendTheme(oceanTheme, {
-  label: 'My Ocean',
   radius: '1rem',
   fonts: { sans: FONTS.PLUS_JAKARTA },
   light: {
@@ -439,7 +427,6 @@ import { defineTheme, raw } from 'cocuywind'
 
 const customTheme = defineTheme({
   name: 'custom',
-  label: 'Custom',
   radius: '0.5rem',
   light: {
     background:            'zinc-50',
@@ -541,7 +528,6 @@ The `StoredTheme` shape:
 ```typescript
 interface StoredTheme {
   name: string
-  label: string
   styles: {
     light: Record<string, string>  // { background: 'oklch(...)', primary: 'oklch(...)', ... }
     dark:  Record<string, string>
@@ -569,7 +555,7 @@ const css = generateCSS(oceanTheme)
 // Outputs:
 //   :root { --background: oklch(...); --primary: oklch(...); --radius: 0.5rem; }
 //   .dark { --background: oklch(...); ... }
-//   @theme inline { --color-background: var(--background); ... --radius-sm: calc(var(--radius) - 4px); }
+// Returns '' when the theme fails validateStoredTheme.
 
 // Flat object of CSS var → resolved value (for runtime injection)
 const vars = generateThemeVariables(oceanTheme.light)
@@ -577,9 +563,12 @@ const vars = generateThemeVariables(oceanTheme.light)
 
 // Skip the Theme object entirely when you have a StoredTheme
 const css = storedThemeToCSS(stored)
+
+// One mode as a flat map — what a live preview applies inline
+const vars = themeCssVars(stored, 'dark', { pattern: false })
 ```
 
-The `@theme inline` block makes all tokens available as Tailwind utility classes:
+The runtime CSS has no `@theme` block (it does nothing outside Tailwind's compiler). Put `TAILWIND_THEME_BRIDGE` — an `@theme inline { … }` string — in the stylesheet Tailwind compiles to get the utility classes:
 - `bg-background`, `bg-card`, `bg-primary`, `bg-muted`, etc.
 - `text-foreground`, `text-primary`, `text-muted-foreground`, etc.
 - `border-border`, `ring-ring`
@@ -781,7 +770,7 @@ Pass it directly to `themeFromSnippetOutput()`:
 import { themeFromSnippetOutput } from 'cocuywind'
 
 const json = JSON.parse(clipboardText) // { light: {...}, dark: {...} }
-const stored = themeFromSnippetOutput(json, { name: 'vercel', label: 'Vercel' })
+const stored = themeFromSnippetOutput(json, { name: 'vercel' })
 
 // Ready to save or use immediately:
 await db.themes.save(stored)
@@ -824,7 +813,7 @@ const css = `
   }
 `
 
-const stored = themeFromCSS(css, { name: 'stolen', label: 'Stolen' })
+const stored = themeFromCSS(css, { name: 'stolen' })
 ```
 
 Supports `:root`, `.dark`, `[data-theme="dark"]`, `@media (prefers-color-scheme: dark)`, and `@layer base { }` selectors.
@@ -843,7 +832,7 @@ const stored = themeFromCSSVars({
   '--radius':     '0.5rem',
   // Keys with or without leading '--' are both accepted
   'foreground':   'oklch(0.145 0 0)',
-}, { name: 'my-steal', label: 'My Steal' })
+}, { name: 'my-steal' })
 ```
 
 This only captures light mode. For both modes use `themeFromSnippetOutput()` or `themeFromCSS()`.
@@ -864,8 +853,8 @@ import { fetchTweakCNTheme } from 'cocuywind'
 const stored = await fetchTweakCNTheme('catppuccin')
 // → StoredTheme, ready to save or use
 
-// Optional name/label override:
-const stored2 = await fetchTweakCNTheme('catppuccin', { name: 'brand', label: 'Brand Theme' })
+// Optional name override:
+const stored2 = await fetchTweakCNTheme('catppuccin', { name: 'brand' })
 ```
 
 ### Method 2 — Fetch all available themes

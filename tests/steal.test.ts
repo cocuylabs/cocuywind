@@ -135,10 +135,9 @@ describe('themeFromCSSVars', () => {
     expect(stored.fonts.body).toBe("'Inter', system-ui, sans-serif")
   })
 
-  it('respects meta name and label', () => {
-    const stored = themeFromCSSVars(LIGHT_VARS, { name: 'my-site', label: 'My Site' })
+  it('respects meta name', () => {
+    const stored = themeFromCSSVars(LIGHT_VARS, { name: 'my-site' })
     expect(stored.name).toBe('my-site')
-    expect(stored.label).toBe('My Site')
   })
 
   it('sets _source to custom', () => {
@@ -193,9 +192,8 @@ describe('themeFromCSS', () => {
   })
 
   it('respects meta', () => {
-    const stored = themeFromCSS(SAMPLE_CSS, { name: 'vercel', label: 'Vercel' })
+    const stored = themeFromCSS(SAMPLE_CSS, { name: 'vercel' })
     expect(stored.name).toBe('vercel')
-    expect(stored.label).toBe('Vercel')
   })
 
   it('extracts all 19 light tokens', () => {

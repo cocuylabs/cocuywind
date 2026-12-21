@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const cosmicNightTheme = defineTheme({
   name: 'cosmic-night',
-  label: 'Cosmic Night',
   light: {
     background:          raw('oklch(0.12 0.04 275)'),
     foreground:          raw('oklch(0.92 0.015 275)'),

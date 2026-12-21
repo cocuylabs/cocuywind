@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const twitterTheme = defineTheme({
   name: 'twitter',
-  label: 'Twitter / X',
   light: {
     background:          raw('oklch(1 0 0)'),
     foreground:          raw('oklch(0.141 0.005 285.823)'),

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communitySulavThemeCmmf66Theme = defineTheme({
   name: 'community-sulav-theme-cmmf66',
-  label: 'Sulav Theme',
   _sourceName: 'sulav-theme',
   category: 'Community',
   light: {

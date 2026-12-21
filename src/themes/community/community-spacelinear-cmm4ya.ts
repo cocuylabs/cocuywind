@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communitySpacelinearCmm4yaTheme = defineTheme({
   name: 'community-spacelinear-cmm4ya',
-  label: 'Spacelinear',
   _sourceName: 'SpaceLinear',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const pastelDreamsTheme = defineTheme({
   name: 'pastel-dreams',
-  label: 'Pastel Dreams',
   light: {
     background:          raw('oklch(0.98 0.01 295)'),
     foreground:          raw('oklch(0.28 0.04 295)'),

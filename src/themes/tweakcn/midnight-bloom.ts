@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const midnightBloomTheme = defineTheme({
   name: 'midnight-bloom',
-  label: 'Midnight Bloom',
   light: {
     background:          raw('oklch(0.13 0.04 295)'),
     foreground:          raw('oklch(0.92 0.015 295)'),

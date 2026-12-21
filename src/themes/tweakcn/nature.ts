@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const natureTheme = defineTheme({
   name: 'nature',
-  label: 'Nature',
   light: {
     background:          raw('oklch(0.975 0.015 138)'),
     foreground:          raw('oklch(0.215 0.05 155)'),

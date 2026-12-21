@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityMxBrutalistCmllfvTheme = defineTheme({
   name: 'community-mx-brutalist-cmllfv',
-  label: 'MX Brutalist',
   _sourceName: 'MX-Brutalist',
   category: 'Community',
   light: {

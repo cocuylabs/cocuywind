@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityItadoriYujiCmmhf9Theme = defineTheme({
   name: 'community-itadori-yuji-cmmhf9',
-  label: 'Itadori Yuji',
   _sourceName: 'Itadori Yuji',
   category: 'Community',
   light: {

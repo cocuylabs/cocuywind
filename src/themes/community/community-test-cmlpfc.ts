@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityTestCmlpfcTheme = defineTheme({
   name: 'community-test-cmlpfc',
-  label: 'Test',
   _sourceName: 'test',
   category: 'Community',
   light: {

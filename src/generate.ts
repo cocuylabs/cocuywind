@@ -1,7 +1,10 @@
-import { resolveColor } from './colors.js'
-import type { Theme, ThemeTokens, StoredTheme, ResolvedTokens, ThemePattern } from './types.js'
+import type { Theme, StoredTheme } from './types.js'
 import { patternToCssVars } from './patterns.js'
 import { FONT_ADJUSTMENTS } from './fonts.js'
+import { TOKEN_TO_CSS_VAR, TOKEN_KEYS } from './tokens.js'
+import { serializeTheme, validateStoredTheme } from './serialize.js'
+
+export { generateThemeVariables, resolveTokens } from './tokens.js'
 
 /**
  * Strips the 'em' unit from a fontSize string and returns the unitless scale factor.
@@ -9,44 +12,6 @@ import { FONT_ADJUSTMENTS } from './fonts.js'
  */
 function toScale(fontSize: string | undefined): string | undefined {
   return fontSize ? fontSize.replace('em', '') : undefined
-}
-
-/** Maps camelCase token names to CSS custom property names */
-const TOKEN_TO_CSS_VAR: Record<keyof ThemeTokens, string> = {
-  background:          '--background',
-  foreground:          '--foreground',
-  card:                '--card',
-  cardForeground:      '--card-foreground',
-  popover:             '--popover',
-  popoverForeground:   '--popover-foreground',
-  primary:             '--primary',
-  primaryForeground:   '--primary-foreground',
-  secondary:           '--secondary',
-  secondaryForeground: '--secondary-foreground',
-  muted:               '--muted',
-  mutedForeground:     '--muted-foreground',
-  accent:              '--accent',
-  accentForeground:    '--accent-foreground',
-  destructive:         '--destructive',
-  destructiveForeground: '--destructive-foreground',
-  border:              '--border',
-  input:               '--input',
-  ring:                '--ring',
-}
-
-const TOKEN_KEYS = Object.keys(TOKEN_TO_CSS_VAR) as (keyof ThemeTokens)[]
-
-/** Emit --pattern-* declarations for one mode into a lines buffer */
-function pushPatternVars(lines: string[], pattern: ThemePattern | undefined, mode: 'light' | 'dark'): void {
-  const vars = patternToCssVars(pattern, { mode })
-  for (const [cssVar, value] of Object.entries(vars)) {
-    lines.push(`  ${cssVar}: ${value};`)
-  }
-}
-
-/** Patterns only need re-emitting in .dark when the dark opacity differs */
-function patternNeedsDarkOverride(pattern: ThemePattern | undefined): boolean {
-  return !!pattern && pattern.type !== 'none' && pattern.darkOpacity !== undefined
 }
 
 /**
@@ -87,202 +52,115 @@ export const SHADOW_SCALE: Record<string, string> = {
   '--shadow-xl': '0 24px 48px -12px var(--shadow-color)',
 }
 
-/**
- * Resolves all ThemeTokens to a flat Record of CSS var → CSS value.
- */
-export function generateThemeVariables(tokens: ThemeTokens): Record<string, string> {
-  const result: Record<string, string> = {}
-  for (const key of TOKEN_KEYS) {
-    result[TOKEN_TO_CSS_VAR[key]] = resolveColor(tokens[key])
-  }
-  return result
+export type ColorMode = 'light' | 'dark'
+
+export interface ThemeCssVarsOptions {
+  /**
+   * Whether the background pattern is on. Off emits the explicit off-values
+   * (`none` / `auto` / `0 0`) so a snapshot applied inline clears a stale
+   * pattern. Default true.
+   */
+  pattern?: boolean
 }
 
 /**
- * Generates the full CSS block for a theme.
- * Includes :root (light), .dark, and @theme inline blocks.
+ * Every CSS custom property a StoredTheme sets, for one color mode — the one
+ * place that maps a theme to CSS. `storedThemeToCSS` (the saved page) is
+ * built from it, and a live preview applies the same map inline, so the two
+ * cannot drift.
+ *
+ * Returns null when the theme fails `validateStoredTheme`.
  */
-export function generateCSS(theme: Theme): string {
-  const lightVars = generateThemeVariables(theme.light)
-  const darkVars = generateThemeVariables(theme.dark)
+export function themeCssVars(
+  stored: StoredTheme,
+  mode: ColorMode,
+  options?: ThemeCssVarsOptions,
+): Record<string, string> | null {
+  if (!validateStoredTheme(stored).valid) return null
+  const { styles, fonts, pattern, radius } = stored
+  const vars: Record<string, string> = {}
 
-  const radius = theme.radius ?? '0.5rem'
-  const fonts = theme.fonts ?? {}
+  for (const key of TOKEN_KEYS) vars[TOKEN_TO_CSS_VAR[key]] = styles[mode][key]
 
-  const lines: string[] = []
+  vars['--radius'] = radius
+  vars['--radius-sm'] = 'calc(var(--radius) - 4px)'
+  vars['--radius-md'] = 'var(--radius)'
+  vars['--radius-lg'] = 'calc(var(--radius) + 4px)'
+  vars['--radius-xl'] = 'calc(var(--radius) + 8px)'
 
-  // ─── :root (light mode) ──────────────────────────────────────────────────
-  lines.push(':root {')
-  for (const [cssVar, value] of Object.entries(lightVars)) {
-    lines.push(`  ${cssVar}: ${value};`)
-  }
-  lines.push(`  --radius: ${radius};`)
   if (fonts.body) {
-    lines.push(`  --font-body: ${fonts.body};`)
-    lines.push(`  --font-sans: var(--font-body);`)
-    const bodyAdj = FONT_ADJUSTMENTS[fonts.body]
-    if (bodyAdj?.fontSize)      lines.push(`  --font-body-scale: ${toScale(bodyAdj.fontSize)};`)
-    if (bodyAdj?.letterSpacing) lines.push(`  --font-body-tracking: ${bodyAdj.letterSpacing};`)
+    vars['--font-body'] = fonts.body
+    vars['--font-sans'] = 'var(--font-body)'
+    const adj = FONT_ADJUSTMENTS[fonts.body]
+    if (adj?.fontSize)      vars['--font-body-scale'] = toScale(adj.fontSize) as string
+    if (adj?.letterSpacing) vars['--font-body-tracking'] = adj.letterSpacing
   }
   if (fonts.heading) {
-    lines.push(`  --font-heading: ${fonts.heading};`)
-    const headAdj = FONT_ADJUSTMENTS[fonts.heading]
-    if (headAdj?.fontSize)      lines.push(`  --font-heading-scale: ${toScale(headAdj.fontSize)};`)
-    if (headAdj?.letterSpacing) lines.push(`  --font-heading-tracking: ${headAdj.letterSpacing};`)
+    vars['--font-heading'] = fonts.heading
+    const adj = FONT_ADJUSTMENTS[fonts.heading]
+    if (adj?.fontSize)      vars['--font-heading-scale'] = toScale(adj.fontSize) as string
+    if (adj?.letterSpacing) vars['--font-heading-tracking'] = adj.letterSpacing
   }
 
-  // Pattern CSS variables — tint mapping lives in patternToCssVars
-  pushPatternVars(lines, theme.pattern, 'light')
+  const patternVars = patternToCssVars(options?.pattern === false ? undefined : pattern, { mode })
+  vars['--pattern-image'] = patternVars['--pattern-image']
+  vars['--pattern-size'] = patternVars['--pattern-size']
+  vars['--pattern-position'] = patternVars['--pattern-position'] ?? '0 0'
 
-  // Background image CSS variable (consumer uploads, provides URL)
-  lines.push(`  --bg-image: ${theme.backgroundImage ?? 'none'};`)
+  vars['--bg-image'] = stored.backgroundImage ?? 'none'
 
-  // Theme-aware elevation
-  lines.push(`  --shadow-color: ${SHADOW_COLOR.light};`)
-  for (const [cssVar, value] of Object.entries(SHADOW_SCALE)) {
-    lines.push(`  ${cssVar}: ${value};`)
-  }
+  vars['--shadow-color'] = SHADOW_COLOR[mode]
+  Object.assign(vars, SHADOW_SCALE)
 
-  lines.push('}', '')
+  return vars
+}
 
-  // ─── Font application rules ───────────────────────────────────────────────
-  // Only font-family is set here. FONT_ADJUSTMENTS (fontSize/letterSpacing) are
-  // exported for consumers to apply selectively — baking them into unlayered CSS
-  // rules would override Tailwind utility classes (text-3xl, tracking-widest, etc.)
-  // which live in @layer utilities and lose to unlayered styles.
-  if (fonts.body) lines.push(`:root { font-family: var(--font-body); }`, '')
-  // Always emit heading rule with inherit fallback — must exist even without a stored
-  // heading font so that live preview (postMessage updating --font-heading) works.
-  lines.push(`h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, inherit); }`, '')
-
-  // ─── .dark (dark mode overrides) ─────────────────────────────────────────
-  lines.push('.dark {')
-  for (const [cssVar, value] of Object.entries(darkVars)) {
-    lines.push(`  ${cssVar}: ${value};`)
-  }
-  if (patternNeedsDarkOverride(theme.pattern)) {
-    pushPatternVars(lines, theme.pattern, 'dark')
-  }
-  lines.push(`  --shadow-color: ${SHADOW_COLOR.dark};`)
-  lines.push('}', '')
-
-  // ─── Accessibility media overrides ───────────────────────────────────────
-  lines.push(...A11Y_MEDIA_BLOCK, '')
-
-  // ─── @theme inline (maps CSS vars → Tailwind utility classes) ────────────
-  lines.push('@theme inline {')
-  for (const key of TOKEN_KEYS) {
-    const cssVar = TOKEN_TO_CSS_VAR[key]
-    // Convert --card-foreground → --color-card-foreground
-    const tailwindVar = cssVar.replace('--', '--color-')
-    lines.push(`  ${tailwindVar}: var(${cssVar});`)
-  }
-  lines.push(`  --radius-sm: calc(var(--radius) - 4px);`)
-  lines.push(`  --radius-md: var(--radius);`)
-  lines.push(`  --radius-lg: calc(var(--radius) + 4px);`)
-  lines.push(`  --radius-xl: calc(var(--radius) + 8px);`)
-  for (const cssVar of Object.keys(SHADOW_SCALE)) {
-    lines.push(`  ${cssVar}: var(${cssVar});`)
-  }
-  if (fonts.body)    lines.push(`  --font-sans: var(--font-body);`)
-  if (fonts.heading) lines.push(`  --font-heading: var(--font-heading);`)
-  lines.push('}')
-
-  return lines.join('\n')
+function declarations(vars: Record<string, string>): string[] {
+  return Object.entries(vars).map(([cssVar, value]) => `  ${cssVar}: ${value};`)
 }
 
 /**
- * Generates CSS directly from a StoredTheme — no Theme object needed.
- * Ideal for Astro SSR: storedThemeToCSS(stored) → <style set:html={css} />
+ * Runtime CSS for a StoredTheme: `:root` holds the light values, `.dark` only
+ * what changes. Ideal for Astro SSR: `<style set:html={storedThemeToCSS(stored)} />`.
+ *
+ * Returns '' when the theme fails `validateStoredTheme` — the value comes from
+ * a database and ends up inside a <style> element.
  */
 export function storedThemeToCSS(stored: StoredTheme): string {
-  const { styles, fonts, pattern, radius } = stored
-  if (!styles?.light || !styles?.dark) return ''
-  const lines: string[] = []
+  const light = themeCssVars(stored, 'light')
+  const dark = themeCssVars(stored, 'dark')
+  if (!light || !dark) return ''
 
-  // ─── :root (light mode) ──────────────────────────────────────────────────
-  lines.push(':root {')
-  for (const [key, value] of Object.entries(styles.light)) {
-    lines.push(`  --${kebab(key)}: ${value};`)
-  }
-  lines.push(`  --radius: ${radius};`)
-  if (fonts?.body) {
-    lines.push(`  --font-body: ${fonts.body};`)
-    lines.push(`  --font-sans: var(--font-body);`)
-    const bodyAdj = FONT_ADJUSTMENTS[fonts.body]
-    if (bodyAdj?.fontSize)      lines.push(`  --font-body-scale: ${toScale(bodyAdj.fontSize)};`)
-    if (bodyAdj?.letterSpacing) lines.push(`  --font-body-tracking: ${bodyAdj.letterSpacing};`)
-  }
-  if (fonts?.heading) {
-    lines.push(`  --font-heading: ${fonts.heading};`)
-    const headAdj = FONT_ADJUSTMENTS[fonts.heading]
-    if (headAdj?.fontSize)      lines.push(`  --font-heading-scale: ${toScale(headAdj.fontSize)};`)
-    if (headAdj?.letterSpacing) lines.push(`  --font-heading-tracking: ${headAdj.letterSpacing};`)
-  }
+  const darkOnly = Object.fromEntries(Object.entries(dark).filter(([key, value]) => light[key] !== value))
 
-  // Pattern CSS variables — tint mapping lives in patternToCssVars
-  pushPatternVars(lines, pattern, 'light')
-
-  // Background image CSS variable
-  lines.push(`  --bg-image: ${stored.backgroundImage ?? 'none'};`)
-
-  // Theme-aware elevation
-  lines.push(`  --shadow-color: ${SHADOW_COLOR.light};`)
-  for (const [cssVar, value] of Object.entries(SHADOW_SCALE)) {
-    lines.push(`  ${cssVar}: ${value};`)
-  }
-
-  lines.push('}', '')
-
-  // ─── Font application rules ───────────────────────────────────────────────
-  if (fonts?.body) lines.push(`:root { font-family: var(--font-body); }`, '')
-  lines.push(`h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, inherit); }`, '')
-
-  // ─── .dark ───────────────────────────────────────────────────────────────
-  lines.push('.dark {')
-  for (const [key, value] of Object.entries(styles.dark)) {
-    lines.push(`  --${kebab(key)}: ${value};`)
-  }
-  if (patternNeedsDarkOverride(pattern)) {
-    pushPatternVars(lines, pattern, 'dark')
-  }
-  lines.push(`  --shadow-color: ${SHADOW_COLOR.dark};`)
-  lines.push('}', '')
-
-  // ─── Accessibility media overrides ───────────────────────────────────────
-  lines.push(...A11Y_MEDIA_BLOCK, '')
-
-  // ─── @theme inline ───────────────────────────────────────────────────────
-  lines.push('@theme inline {')
-  for (const key of Object.keys(styles.light)) {
-    const cssVar = `--${kebab(key)}`
-    const tailwindVar = cssVar.replace('--', '--color-')
-    lines.push(`  ${tailwindVar}: var(${cssVar});`)
-  }
-  lines.push(`  --radius-sm: calc(var(--radius) - 4px);`)
-  lines.push(`  --radius-md: var(--radius);`)
-  lines.push(`  --radius-lg: calc(var(--radius) + 4px);`)
-  lines.push(`  --radius-xl: calc(var(--radius) + 8px);`)
-  for (const cssVar of Object.keys(SHADOW_SCALE)) {
-    lines.push(`  ${cssVar}: var(${cssVar});`)
-  }
-  if (fonts?.body)    lines.push(`  --font-sans: var(--font-body);`)
-  if (fonts?.heading) lines.push(`  --font-heading: var(--font-heading);`)
-  lines.push('}')
-
+  const lines = [':root {', ...declarations(light), '}', '']
+  if (stored.fonts.body) lines.push(':root { font-family: var(--font-body); }', '')
+  lines.push('h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, inherit); }', '')
+  lines.push('.dark {', ...declarations(darkOnly), '}', '')
+  lines.push(...A11Y_MEDIA_BLOCK)
   return lines.join('\n')
 }
 
-/** camelCase → kebab-case */
-function kebab(str: string): string {
-  return str.replace(/([A-Z])/g, (m) => `-${m.toLowerCase()}`)
+/** Runtime CSS for an in-memory Theme — `storedThemeToCSS(serializeTheme(theme))`. */
+export function generateCSS(theme: Theme): string {
+  return storedThemeToCSS(serializeTheme(theme))
 }
 
-/** Resolve all tokens in a ThemeTokens to their CSS values */
-export function resolveTokens(tokens: ThemeTokens): ResolvedTokens {
-  const result: ResolvedTokens = {}
-  for (const key of TOKEN_KEYS) {
-    result[key] = resolveColor(tokens[key])
-  }
-  return result
-}
+/**
+ * Tailwind v4 mapping from the theme's CSS vars to utilities (`bg-primary`,
+ * `rounded-lg`, `shadow-md`, `font-heading`…). It is build-time CSS: put it in
+ * the app's stylesheet that Tailwind compiles — `@theme` does nothing inside
+ * a runtime <style>, which is why the emitters above leave it out.
+ */
+export const TAILWIND_THEME_BRIDGE = [
+  '@theme inline {',
+  ...TOKEN_KEYS.map(key => `  ${TOKEN_TO_CSS_VAR[key].replace('--', '--color-')}: var(${TOKEN_TO_CSS_VAR[key]});`),
+  '  --radius-sm: calc(var(--radius) - 4px);',
+  '  --radius-md: var(--radius);',
+  '  --radius-lg: calc(var(--radius) + 4px);',
+  '  --radius-xl: calc(var(--radius) + 8px);',
+  ...Object.keys(SHADOW_SCALE).map(cssVar => `  ${cssVar}: var(${cssVar});`),
+  '  --font-sans: var(--font-body);',
+  '  --font-heading: var(--font-heading);',
+  '}',
+].join('\n')

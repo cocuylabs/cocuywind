@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityEnterpriseMod2Cmlva5Theme = defineTheme({
   name: 'community-enterprise-mod-2-cmlva5',
-  label: 'Enterprise Mod 2',
   _sourceName: 'Enterprise Mod 2',
   category: 'Community',
   light: {

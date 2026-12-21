@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityApexCmlf55Theme = defineTheme({
   name: 'community-apex-cmlf55',
-  label: 'APEX',
   _sourceName: 'APEX',
   category: 'Community',
   light: {

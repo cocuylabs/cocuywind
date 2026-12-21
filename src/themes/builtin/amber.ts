@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const amberTheme = defineTheme({
   name: 'amber',
-  label: 'Warm Amber',
   light: {
     background:          'amber-50',
     foreground:          'amber-950',

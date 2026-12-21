@@ -86,5 +86,5 @@ export function adjustVividness(
     light: scaleTokens(theme.light),
     dark:  scaleTokens(theme.dark),
   }
-  return options?.contrastFloor === false ? scaled : ensureThemeContrast(scaled)
+  return options?.contrastFloor === false ? scaled : ensureThemeContrast(scaled).theme
 }

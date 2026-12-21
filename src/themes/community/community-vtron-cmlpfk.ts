@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityVtronCmlpfkTheme = defineTheme({
   name: 'community-vtron-cmlpfk',
-  label: 'VTRON',
   _sourceName: 'VTRON',
   category: 'Community',
   light: {

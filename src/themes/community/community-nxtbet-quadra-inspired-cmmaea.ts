@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityNxtbetQuadraInspiredCmmaeaTheme = defineTheme({
   name: 'community-nxtbet-quadra-inspired-cmmaea',
-  label: 'NXTBET Quadra Inspired',
   _sourceName: 'NXTBET - Quadra Inspired',
   category: 'Community',
   light: {

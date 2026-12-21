@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityServiceHubThemeCmmmrnTheme = defineTheme({
   name: 'community-service-hub-theme-cmmmrn',
-  label: 'Service Hub Theme',
   _sourceName: 'Service Hub Theme',
   category: 'Community',
   light: {

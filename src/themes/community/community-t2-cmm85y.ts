@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityT2Cmm85yTheme = defineTheme({
   name: 'community-t2-cmm85y',
-  label: 'Sage Drift',
   _sourceName: 't2',
   category: 'Community',
   light: {

@@ -11,7 +11,6 @@ import { createTheme } from '../../factory.js'
  */
 export const matchaTheme = createTheme({
   name: 'matcha',
-  label: 'Matcha',
   primary: 'green',
   neutral: 'stone',
   vividness: 'elegant',
@@ -25,7 +24,6 @@ export const matchaTheme = createTheme({
  */
 export const terracottaTheme = createTheme({
   name: 'terracotta',
-  label: 'Terracotta',
   primary: 'orange',
   neutral: 'stone',
   secondary: 'rose',
@@ -40,7 +38,6 @@ export const terracottaTheme = createTheme({
  */
 export const glacierTheme = createTheme({
   name: 'glacier',
-  label: 'Glacier',
   primary: 'sky',
   neutral: 'slate',
   vividness: 'professional',
@@ -54,7 +51,6 @@ export const glacierTheme = createTheme({
  */
 export const duskTheme = createTheme({
   name: 'dusk',
-  label: 'Dusk',
   primary: 'violet',
   neutral: 'slate',
   radius: '0.5rem',
@@ -67,7 +63,6 @@ export const duskTheme = createTheme({
  */
 export const sakuraTheme = createTheme({
   name: 'sakura',
-  label: 'Sakura',
   primary: 'pink',
   secondary: 'rose',
   vividness: 'elegant',
@@ -81,7 +76,6 @@ export const sakuraTheme = createTheme({
  */
 export const obsidianTheme = createTheme({
   name: 'obsidian',
-  label: 'Obsidian',
   primary: 'zinc',
   neutral: 'zinc',
   vividness: 'elegant',
@@ -95,7 +89,6 @@ export const obsidianTheme = createTheme({
  */
 export const carnivalTheme = createTheme({
   name: 'carnival',
-  label: 'Carnival',
   primary: 'fuchsia',
   secondary: 'amber',
   vividness: 'playful',
@@ -109,7 +102,6 @@ export const carnivalTheme = createTheme({
  */
 export const redwoodTheme = createTheme({
   name: 'redwood',
-  label: 'Redwood',
   primary: 'red',
   neutral: 'stone',
   vividness: 'elegant',
@@ -123,7 +115,6 @@ export const redwoodTheme = createTheme({
  */
 export const lagoonTheme = createTheme({
   name: 'lagoon',
-  label: 'Lagoon',
   primary: 'teal',
   secondary: 'sky',
   neutral: 'slate',
@@ -138,7 +129,6 @@ export const lagoonTheme = createTheme({
  */
 export const harvestTheme = createTheme({
   name: 'harvest',
-  label: 'Harvest',
   primary: 'amber',
   secondary: 'lime',
   neutral: 'stone',
@@ -153,7 +143,6 @@ export const harvestTheme = createTheme({
  */
 export const tomatoTheme = createTheme({
   name: 'tomato',
-  label: 'Tomato',
   primary: 'red',
   secondary: 'green',
   neutral: 'stone',

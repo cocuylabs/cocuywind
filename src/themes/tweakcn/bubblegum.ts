@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const bubblegumTheme = defineTheme({
   name: 'bubblegum',
-  label: 'Bubblegum',
   light: {
     background:          raw('oklch(0.98 0.012 340)'),
     foreground:          raw('oklch(0.25 0.05 340)'),

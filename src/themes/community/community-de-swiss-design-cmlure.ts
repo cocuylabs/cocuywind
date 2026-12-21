@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityDeSwissDesignCmlureTheme = defineTheme({
   name: 'community-de-swiss-design-cmlure',
-  label: 'DE Swiss Design',
   _sourceName: 'DE-Swiss-Design',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityTerminalDarkRussianCmmljkTheme = defineTheme({
   name: 'community-terminal-dark-russian-cmmljk',
-  label: 'Terminal Dark Russian',
   _sourceName: 'Terminal Dark Russian',
   category: 'Community',
   light: {

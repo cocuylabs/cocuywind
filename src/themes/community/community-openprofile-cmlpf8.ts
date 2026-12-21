@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityOpenprofileCmlpf8Theme = defineTheme({
   name: 'community-openprofile-cmlpf8',
-  label: 'Openprofile',
   _sourceName: 'openprofile',
   category: 'Community',
   light: {

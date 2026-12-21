@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const boldTechTheme = defineTheme({
   name: 'bold-tech',
-  label: 'Bold Tech',
   light: {
     background:          raw('oklch(0.98 0 0)'),
     foreground:          raw('oklch(0.1 0 0)'),

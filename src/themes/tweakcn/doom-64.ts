@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const doom64Theme = defineTheme({
   name: 'doom-64',
-  label: 'Doom 64',
   light: {
     background:          raw('oklch(0.15 0.04 30)'),
     foreground:          raw('oklch(0.9 0.04 40)'),

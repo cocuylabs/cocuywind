@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityMagic2Cmmsz6Theme = defineTheme({
   name: 'community-magic-2-cmmsz6',
-  label: 'Magic 2',
   _sourceName: 'Magic 2',
   category: 'Community',
   light: {

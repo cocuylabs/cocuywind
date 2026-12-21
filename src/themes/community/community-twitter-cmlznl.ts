@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityTwitterCmlznlTheme = defineTheme({
   name: 'community-twitter-cmlznl',
-  label: 'Twitter',
   _sourceName: 'Twitter',
   category: 'Community',
   light: {

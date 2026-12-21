@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPasteelement2CmlpfhTheme = defineTheme({
   name: 'community-pasteelement2-cmlpfh',
-  label: 'Pasteelement2',
   _sourceName: 'pasteelement2',
   category: 'Community',
   light: {

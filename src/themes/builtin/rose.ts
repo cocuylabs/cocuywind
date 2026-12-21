@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const roseTheme = defineTheme({
   name: 'rose',
-  label: 'Rose Pink',
   light: {
     background:          'rose-50',
     foreground:          'rose-950',

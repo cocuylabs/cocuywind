@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityShopifyRedCmmabaTheme = defineTheme({
   name: 'community-shopify-red-cmmaba',
-  label: 'Shopify Red',
   _sourceName: 'Shopify Red',
   category: 'Community',
   light: {

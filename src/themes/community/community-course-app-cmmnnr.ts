@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityCourseAppCmmnnrTheme = defineTheme({
   name: 'community-course-app-cmmnnr',
-  label: 'Course App',
   _sourceName: 'course-app',
   category: 'Community',
   light: {

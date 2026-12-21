@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityAmberMono20Cmlpw7Theme = defineTheme({
   name: 'community-amber-mono-2-0-cmlpw7',
-  label: 'Amber Mono 2.0',
   _sourceName: 'Amber Mono 2.0',
   category: 'Community',
   light: {

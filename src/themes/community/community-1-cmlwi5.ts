@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const community1Cmlwi5Theme = defineTheme({
   name: 'community-1-cmlwi5',
-  label: 'Cobalt Vista',
   _sourceName: '1 ',
   category: 'Community',
   light: {

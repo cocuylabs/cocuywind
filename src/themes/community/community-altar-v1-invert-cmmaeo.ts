@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityAltarV1InvertCmmaeoTheme = defineTheme({
   name: 'community-altar-v1-invert-cmmaeo',
-  label: 'ALTAR V1 INVERT',
   _sourceName: 'ALTAR V1 INVERT',
   category: 'Community',
   light: {

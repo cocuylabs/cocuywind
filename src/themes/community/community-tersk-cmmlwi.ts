@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityTerskCmmlwiTheme = defineTheme({
   name: 'community-tersk-cmmlwi',
-  label: 'Tersk',
   _sourceName: 'tersk',
   category: 'Community',
   light: {

@@ -56,27 +56,30 @@ export interface ThemeFonts {
   heading?: string
 }
 
-export type PatternType =
-  | 'none'
-  | 'dots'
-  | 'grid'
-  | 'cross'
-  | 'diagonal-lines'
-  | 'horizontal-lines'
-  | 'vertical-lines'
-  | 'zigzag'
-  | 'checkerboard'
-  | 'triangles'
-  | 'hexagons'
-  | 'noise'
-  | 'waves'
-  | 'crosshatch'
-  | 'isometric'
-  | 'halftone'
-  | 'confetti'
-  | 'topography'
-  | 'gradient'
-  | 'gradient-radial'
+export const PATTERN_TYPES = [
+  'none',
+  'dots',
+  'grid',
+  'cross',
+  'diagonal-lines',
+  'horizontal-lines',
+  'vertical-lines',
+  'zigzag',
+  'checkerboard',
+  'triangles',
+  'hexagons',
+  'noise',
+  'waves',
+  'crosshatch',
+  'isometric',
+  'halftone',
+  'confetti',
+  'topography',
+  'gradient',
+  'gradient-radial',
+] as const
+
+export type PatternType = (typeof PATTERN_TYPES)[number]
 
 export interface ThemePattern {
   type: PatternType
@@ -101,10 +104,8 @@ export interface ThemePattern {
 }
 
 export interface Theme {
-  /** Machine key: "ocean" */
+  /** Machine key: "ocean". The display name comes from `themeLabel(name, locale)`. */
   name: string
-  /** Display name: "Ocean Blue" */
-  label: string
   light: ThemeTokens
   dark: ThemeTokens
   fonts?: ThemeFonts
@@ -136,7 +137,6 @@ export type ResolvedTokens = Record<string, string>
 export interface StoredTheme {
   // --- Identity ---
   name: string
-  label: string
 
   // --- Always-present resolved values (source of truth for rendering) ---
   styles: {

@@ -13,7 +13,7 @@ export type {
   ResolvedTokens,
   StoredTheme,
 } from './types.js'
-export { raw } from './types.js'
+export { raw, PATTERN_TYPES } from './types.js'
 
 // ─── Version ──────────────────────────────────────────────────────────────────
 export { COCUYWIND_VERSION } from './version.js'
@@ -26,10 +26,13 @@ export {
   generateCSS,
   generateThemeVariables,
   storedThemeToCSS,
+  themeCssVars,
   resolveTokens,
   SHADOW_COLOR,
   SHADOW_SCALE,
+  TAILWIND_THEME_BRIDGE,
 } from './generate.js'
+export type { ColorMode, ThemeCssVarsOptions } from './generate.js'
 
 // ─── Factory ──────────────────────────────────────────────────────────────────
 export { createTheme, extendTheme, defineTheme } from './factory.js'
@@ -41,20 +44,38 @@ export {
   meetsContrast,
   ensureContrast,
   ensureThemeContrast,
+  contrastReport,
   parseColorToRgb,
   relativeLuminance,
   CONTRAST_AA_TEXT,
   CONTRAST_AA_LARGE_TEXT,
   CONTRAST_AA_UI,
 } from './contrast.js'
-export type { Rgb, ContrastFloorOptions } from './contrast.js'
+export type {
+  Rgb,
+  ContrastMode,
+  ContrastOptions,
+  ContrastPair,
+  ContrastReport,
+  ContrastAdjustment,
+  ContrastRepair,
+} from './contrast.js'
 
 // ─── Vividness ────────────────────────────────────────────────────────────────
 export { adjustVividness, VIVIDNESS_PRESETS } from './vividness.js'
 export type { VividnessPreset, AdjustVividnessOptions } from './vividness.js'
 
 // ─── Serialization ────────────────────────────────────────────────────────────
-export { serializeTheme, deserializeTheme, validateStoredTheme } from './serialize.js'
+export {
+  serializeTheme,
+  deserializeTheme,
+  validateStoredTheme,
+  parseStoredTheme,
+  isSafeColor,
+  isSafeFontFamily,
+  isSafeRadius,
+  isSafeBackgroundImage,
+} from './serialize.js'
 export type { ThemeValidationResult } from './serialize.js'
 
 // ─── Theme Stealing ───────────────────────────────────────────────────────────
@@ -92,15 +113,16 @@ export {
 export type { PatternStyle, PatternCssVars, PatternCssVarsOptions } from './patterns.js'
 
 // ─── i18n ─────────────────────────────────────────────────────────────────────
-export { default as themeLabelsEn } from './i18n/theme-labels.en.json'
-export { default as themeLabelsEs } from './i18n/theme-labels.es.json'
-export { default as themeLabelsPt } from './i18n/theme-labels.pt.json'
+export { THEME_LABELS, themeLabel } from './labels.js'
+export type { ThemeLabelLocale } from './labels.js'
 export { default as themeCategoryLabelsEn } from './i18n/theme-category-labels.en.json'
 export { default as themeCategoryLabelsEs } from './i18n/theme-category-labels.es.json'
 export { default as themeCategoryLabelsPt } from './i18n/theme-category-labels.pt.json'
 
 // ─── Themes ───────────────────────────────────────────────────────────────────
 export { themes, builtinThemes, tweakcnThemes, communityThemes, tailwindBasicThemes, claudeThemes, recommendedThemes, recommendedThemeSources } from './themes/index.js'
+export { THEME_CONTRAST } from './themes/contrast.js'
+export type { ThemeContrast } from './themes/contrast.js'
 
 // Built-in themes
 export {

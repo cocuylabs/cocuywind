@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const claymorphismTheme = defineTheme({
   name: 'claymorphism',
-  label: 'Claymorphism',
   light: {
     background:          raw('oklch(0.97 0.015 250)'),
     foreground:          raw('oklch(0.22 0.04 255)'),

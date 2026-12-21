@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const mochaMousseTheme = defineTheme({
   name: 'mocha-mousse',
-  label: 'Mocha Mousse',
   light: {
     background:          raw('oklch(0.962 0.01 60)'),
     foreground:          raw('oklch(0.25 0.04 50)'),

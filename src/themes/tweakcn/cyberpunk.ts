@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const cyberpunkTheme = defineTheme({
   name: 'cyberpunk',
-  label: 'Cyberpunk',
   light: {
     background:          raw('oklch(0.1 0.02 285)'),
     foreground:          raw('oklch(0.9 0.06 190)'),

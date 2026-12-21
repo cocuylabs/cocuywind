@@ -22,6 +22,7 @@ const TWEAKCN_INDEX  = join(TWEAKCN_DIR, 'index.ts')
 const COMMUNITY_DIR  = join(__dirname, '../src/themes/community')
 const COMMUNITY_INDEX = join(COMMUNITY_DIR, 'index.ts')
 const COMMUNITY_LABEL_OVERRIDES = join(__dirname, './community-label-overrides.json')
+const LABEL_FILES = ['en', 'es', 'pt'].map(lang => join(__dirname, `../src/i18n/theme-labels.${lang}.json`))
 const DRY_RUN     = process.argv.includes('--dry-run')
 const INCLUDE_COMMUNITY = process.argv.includes('--community') || process.argv.includes('--all')
 const INCLUDE_TWEAKCN = process.argv.includes('--all') || !process.argv.includes('--community')
@@ -155,8 +156,6 @@ function generateThemeFile(item) {
   const dark  = item.cssVars?.dark  ?? {}
   const combined = { ...(item.cssVars?.light ?? {}), ...(item.cssVars?.theme ?? {}) }
   const radius = (combined['--radius'] ?? '0.5rem').trim()
-  const label = item.title ?? toLabel(item.name)
-
   return `// Ported from tweakcn (https://tweakcn.com) — Apache License 2.0
 // Original author: jnsahaj (https://github.com/jnsahaj/tweakcn)
 
@@ -165,7 +164,6 @@ import { raw } from '../../types.js'
 
 export const ${exportName} = defineTheme({
   name: '${escapeTS(item.name)}',
-  label: '${escapeTS(label)}',
   light: {
 ${formatTokenBlock(light)}
   },
@@ -194,7 +192,7 @@ function hasAllTokens(styles) {
   return true
 }
 
-function generateCommunityThemeFile({ name, label, sourceName, styles, radius, fonts }) {
+function generateCommunityThemeFile({ name, sourceName, styles, radius, fonts }) {
   const exportName = toExport(name)
   const fontBlock = fonts && (fonts.body || fonts.heading)
     ? `  fonts: {\n${fonts.body ? `    body: '${escapeTS(fonts.body)}',\n` : ''}${fonts.heading ? `    heading: '${escapeTS(fonts.heading)}',\n` : ''}  },\n`
@@ -208,7 +206,6 @@ import { raw } from '../../types.js'
 
 export const ${exportName} = defineTheme({
   name: '${escapeTS(name)}',
-  label: '${escapeTS(label)}',
   _sourceName: '${escapeTS(sourceName)}',
   category: 'Community',
   light: {
@@ -220,6 +217,20 @@ ${formatTokenBlockFromStyles(styles.dark)}
 ${fontBlock}  radius: '${radius}',
 })
 `
+}
+
+/**
+ * Theme display names live only in src/i18n/theme-labels.*.json. A new theme
+ * gets its English name in all three files; translate es/pt by hand — the
+ * label tests reject brand names and duplicates.
+ */
+function addLabels(entries) {
+  if (DRY_RUN || entries.length === 0) return
+  for (const file of LABEL_FILES) {
+    const labels = JSON.parse(readFileSync(file, 'utf8'))
+    for (const { name, label } of entries) labels[name] ??= label
+    writeFileSync(file, JSON.stringify(labels, null, 2) + '\n', 'utf8')
+  }
 }
 
 function loadCommunityLabelOverrides() {
@@ -405,8 +416,9 @@ async function syncRegistryThemes() {
   if (added.length > 0) {
     const newIndexSrc = updateIndex(added, { indexFile: TWEAKCN_INDEX, arrayName: 'tweakcnThemes' })
     writeFileSync(TWEAKCN_INDEX, newIndexSrc, 'utf8')
+    addLabels(added.map(item => ({ name: item.name, label: item.title ?? toLabel(item.name) })))
     console.log(`\nUpdated tweakcn index.ts (+${added.length} themes)`)
-    console.log('Run `pnpm build` to rebuild the library.')
+    console.log('Next: translate the new labels (es/pt), then `pnpm contrast:snapshot && pnpm test`.')
   }
 }
 
@@ -511,7 +523,6 @@ async function syncCommunityThemes() {
 
     const content = generateCommunityThemeFile({
       name,
-      label: entry.label,
       sourceName: entry.sourceName,
       styles: theme.styles,
       radius,
@@ -519,14 +530,15 @@ async function syncCommunityThemes() {
     })
     writeFileSync(filePath, content, 'utf8')
     console.log(`  WRITE ${name}.ts`)
-    added.push({ name })
+    added.push({ name, label: entry.label })
   }
 
   if (added.length > 0) {
     const newIndexSrc = updateIndex(added, { indexFile: COMMUNITY_INDEX, arrayName: 'communityThemes' })
     writeFileSync(COMMUNITY_INDEX, newIndexSrc, 'utf8')
+    addLabels(added)
     console.log(`\nUpdated community index.ts (+${added.length} themes)`)
-    console.log('Run `pnpm build` to rebuild the library.')
+    console.log('Next: translate the new labels (es/pt), then `pnpm contrast:snapshot && pnpm test` — a theme with colours that do not parse fails the validation test and must be dropped.')
   }
 }
 

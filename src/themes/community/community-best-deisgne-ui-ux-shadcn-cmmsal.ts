@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityBestDeisgneUiUxShadcnCmmsalTheme = defineTheme({
   name: 'community-best-deisgne-ui-ux-shadcn-cmmsal',
-  label: 'Best Design UI UX Shadcn',
   _sourceName: 'Best deisgne ui ux shadcn ',
   category: 'Community',
   light: {

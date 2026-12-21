@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityOldSchoolCmlx21Theme = defineTheme({
   name: 'community-old-school-cmlx21',
-  label: 'Old School',
   _sourceName: 'Old school',
   category: 'Community',
   light: {

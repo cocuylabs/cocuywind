@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { ThemeProvider, useTheme, ThemePicker, ThemeFontsPicker } from 'cocuywind/react'
-import { themes, builtinThemes, tweakcnThemes, communityThemes, tailwindBasicThemes, generateCSS, themeLabelsEn, themeLabelsEs, themeLabelsPt, generatePattern, raw } from 'cocuywind'
+import { themes, builtinThemes, tweakcnThemes, communityThemes, tailwindBasicThemes, generateCSS, themeLabel, generatePattern, raw } from 'cocuywind'
 import type { Theme, ThemeFonts, ThemePattern, PatternType } from 'cocuywind'
 import './styles.css'
 
@@ -280,7 +280,6 @@ function Demo() {
                 value={theme}
                 onChange={applyPalette}
                 locale={locale}
-                labels={{ en: themeLabelsEn, es: themeLabelsEs, pt: themeLabelsPt }}
                 allowCustom
               />
             </AccordionSection>
@@ -290,7 +289,6 @@ function Demo() {
                 value={theme}
                 onChange={applyPalette}
                 locale={locale}
-                labels={{ en: themeLabelsEn, es: themeLabelsEs, pt: themeLabelsPt }}
               />
             </AccordionSection>
             <AccordionSection title="TweakCN" count={tweakcnThemes.length} defaultOpen={false}>
@@ -299,7 +297,6 @@ function Demo() {
                 value={theme}
                 onChange={applyPalette}
                 locale={locale}
-                labels={{ en: themeLabelsEn, es: themeLabelsEs, pt: themeLabelsPt }}
               />
             </AccordionSection>
             <AccordionSection title="Community" count={communityThemes.length} defaultOpen={false}>
@@ -308,7 +305,6 @@ function Demo() {
                 value={theme}
                 onChange={applyPalette}
                 locale={locale}
-                labels={{ en: themeLabelsEn, es: themeLabelsEs, pt: themeLabelsPt }}
               />
             </AccordionSection>
           </div>
@@ -316,7 +312,7 @@ function Demo() {
 
         {/* Main — preview */}
         <div style={{ padding: 32, overflowY: 'auto' }}>
-          <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>{theme.label}</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 700, marginBottom: 4 }}>{themeLabel(theme.name)}</h2>
           <p style={{ color: 'var(--muted-foreground)', marginBottom: 32, fontSize: 14 }}>Live preview of the selected theme.</p>
 
           {/* Color swatches */}

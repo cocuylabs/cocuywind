@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityBlueYellowWarnUglyAfInLightModeCmljx1Theme = defineTheme({
   name: 'community-blue-yellow-warn-ugly-af-in-light-mode-cmljx1',
-  label: 'Blue Yellow. Warn: Ugly Af In Light Mode',
   _sourceName: 'Blue Yellow. warn: ugly af in light mode',
   category: 'Community',
   light: {

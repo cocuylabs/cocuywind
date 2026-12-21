@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const starryNightTheme = defineTheme({
   name: 'starry-night',
-  label: 'Starry Night',
   light: {
     background:          raw('oklch(0.12 0.05 255)'),
     foreground:          raw('oklch(0.93 0.02 255)'),

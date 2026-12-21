@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPoppy1Cmlmc0Theme = defineTheme({
   name: 'community-poppy-1-cmlmc0',
-  label: 'Poppy 1',
   _sourceName: 'poppy-1',
   category: 'Community',
   light: {

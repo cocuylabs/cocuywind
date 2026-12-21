@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityZenInspiredThemeCmlm0cTheme = defineTheme({
   name: 'community-zen-inspired-theme-cmlm0c',
-  label: 'Zen Inspired Theme',
   _sourceName: 'Zen Inspired Theme',
   category: 'Community',
   light: {

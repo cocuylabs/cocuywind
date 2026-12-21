@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const violetBloomTheme = defineTheme({
   name: 'violet-bloom',
-  label: 'Violet Bloom',
   light: {
     background:          raw('oklch(0.98 0.005 300)'),
     foreground:          raw('oklch(0.2 0.04 300)'),

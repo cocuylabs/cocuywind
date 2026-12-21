@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communitySandstoneCmmi1pTheme = defineTheme({
   name: 'community-sandstone-cmmi1p',
-  label: 'Sandstone',
   _sourceName: 'Sandstone',
   category: 'Community',
   light: {

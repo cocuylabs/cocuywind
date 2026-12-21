@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const supabaseTheme = defineTheme({
   name: 'supabase',
-  label: 'Supabase',
   light: {
     background:          raw('oklch(1 0 0)'),
     foreground:          raw('oklch(0.18 0.02 155)'),

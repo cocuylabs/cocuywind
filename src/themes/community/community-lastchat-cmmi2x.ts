@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityLastchatCmmi2xTheme = defineTheme({
   name: 'community-lastchat-cmmi2x',
-  label: 'Lastchat',
   _sourceName: 'LastChat',
   category: 'Community',
   light: {

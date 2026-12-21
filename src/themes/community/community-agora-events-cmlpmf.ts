@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityAgoraEventsCmlpmfTheme = defineTheme({
   name: 'community-agora-events-cmlpmf',
-  label: 'Agora Events',
   _sourceName: 'Agora Events',
   category: 'Community',
   light: {

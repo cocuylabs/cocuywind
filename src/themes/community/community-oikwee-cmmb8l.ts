@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityOikweeCmmb8lTheme = defineTheme({
   name: 'community-oikwee-cmmb8l',
-  label: 'Oikwee',
   _sourceName: 'oikwee',
   category: 'Community',
   light: {

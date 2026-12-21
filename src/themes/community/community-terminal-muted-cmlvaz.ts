@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityTerminalMutedCmlvazTheme = defineTheme({
   name: 'community-terminal-muted-cmlvaz',
-  label: 'Terminal Muted',
   _sourceName: 'terminal-muted',
   category: 'Community',
   light: {

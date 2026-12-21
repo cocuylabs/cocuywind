@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityExamdedoCmlpf1Theme = defineTheme({
   name: 'community-examdedo-cmlpf1',
-  label: 'Examdedo',
   _sourceName: 'examdedo',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityJknmCmmrfzTheme = defineTheme({
   name: 'community-jknm-cmmrfz',
-  label: 'Jknm',
   _sourceName: 'jknm,',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityBoldWikipediaCmlmpbTheme = defineTheme({
   name: 'community-bold-wikipedia-cmlmpb',
-  label: 'Bold Wikipedia',
   _sourceName: 'Bold Wikipedia',
   category: 'Community',
   light: {

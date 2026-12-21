@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityEslinksCmmaoeTheme = defineTheme({
   name: 'community-eslinks-cmmaoe',
-  label: 'Eslinks',
   _sourceName: 'ESLinks',
   category: 'Community',
   light: {

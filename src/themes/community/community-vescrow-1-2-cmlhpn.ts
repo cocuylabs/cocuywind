@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityVescrow12CmlhpnTheme = defineTheme({
   name: 'community-vescrow-1-2-cmlhpn',
-  label: 'Vescrow 1.2',
   _sourceName: 'Vescrow 1.2',
   category: 'Community',
   light: {

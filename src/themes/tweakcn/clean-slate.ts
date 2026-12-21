@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const cleanSlateTheme = defineTheme({
   name: 'clean-slate',
-  label: 'Clean Slate',
   light: {
     background:          raw('oklch(0.984 0.003 247.858)'),
     foreground:          raw('oklch(0.208 0.042 265.755)'),

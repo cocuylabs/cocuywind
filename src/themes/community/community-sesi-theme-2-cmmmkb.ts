@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communitySesiTheme2CmmmkbTheme = defineTheme({
   name: 'community-sesi-theme-2-cmmmkb',
-  label: 'SESI THEME 2',
   _sourceName: 'SESI THEME 2',
   category: 'Community',
   light: {

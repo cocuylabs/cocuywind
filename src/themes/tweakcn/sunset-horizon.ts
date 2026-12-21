@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const sunsetHorizonTheme = defineTheme({
   name: 'sunset-horizon',
-  label: 'Sunset Horizon',
   light: {
     background:          raw('oklch(0.98 0.012 40)'),
     foreground:          raw('oklch(0.2 0.04 35)'),

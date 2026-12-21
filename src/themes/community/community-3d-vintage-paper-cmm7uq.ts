@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const community3dVintagePaperCmm7uqTheme = defineTheme({
   name: 'community-3d-vintage-paper-cmm7uq',
-  label: '3D Vintage Paper',
   _sourceName: '3D Vintage paper',
   category: 'Community',
   light: {

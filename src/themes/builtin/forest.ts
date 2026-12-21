@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const forestTheme = defineTheme({
   name: 'forest',
-  label: 'Forest Green',
   light: {
     background:          'stone-50',
     foreground:          'stone-950',

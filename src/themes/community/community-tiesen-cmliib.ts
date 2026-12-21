@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityTiesenCmliibTheme = defineTheme({
   name: 'community-tiesen-cmliib',
-  label: 'Tiesen',
   _sourceName: 'Tiesen',
   category: 'Community',
   light: {

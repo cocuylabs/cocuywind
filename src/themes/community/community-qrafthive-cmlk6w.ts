@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityQrafthiveCmlk6wTheme = defineTheme({
   name: 'community-qrafthive-cmlk6w',
-  label: 'Qrafthive',
   _sourceName: 'qrafthive',
   category: 'Community',
   light: {

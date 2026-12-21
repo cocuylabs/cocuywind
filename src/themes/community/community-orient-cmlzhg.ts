@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityOrientCmlzhgTheme = defineTheme({
   name: 'community-orient-cmlzhg',
-  label: 'Orient',
   _sourceName: 'orient',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityInfoseerCmmcv8Theme = defineTheme({
   name: 'community-infoseer-cmmcv8',
-  label: 'Infoseer',
   _sourceName: 'infoseer',
   category: 'Community',
   light: {

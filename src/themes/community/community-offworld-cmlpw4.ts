@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityOffworldCmlpw4Theme = defineTheme({
   name: 'community-offworld-cmlpw4',
-  label: 'Offworld',
   _sourceName: 'offworld',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const amethystHazeTheme = defineTheme({
   name: 'amethyst-haze',
-  label: 'Amethyst Haze',
   light: {
     background:          raw('oklch(0.97 0.008 310)'),
     foreground:          raw('oklch(0.22 0.045 305)'),

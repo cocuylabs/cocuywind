@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityLaraCmm277Theme = defineTheme({
   name: 'community-lara-cmm277',
-  label: 'Lara',
   _sourceName: 'Lara',
   category: 'Community',
   light: {

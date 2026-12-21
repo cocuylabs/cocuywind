@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityAstrovistaCmlk70Theme = defineTheme({
   name: 'community-astrovista-cmlk70',
-  label: 'Astrovista',
   _sourceName: 'AstroVista',
   category: 'Community',
   light: {

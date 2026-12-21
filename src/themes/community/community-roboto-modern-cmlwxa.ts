@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityRobotoModernCmlwxaTheme = defineTheme({
   name: 'community-roboto-modern-cmlwxa',
-  label: 'Roboto Modern',
   _sourceName: 'roboto_modern',
   category: 'Community',
   light: {

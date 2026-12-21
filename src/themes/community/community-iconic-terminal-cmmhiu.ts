@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityIconicTerminalCmmhiuTheme = defineTheme({
   name: 'community-iconic-terminal-cmmhiu',
-  label: 'Iconic Terminal',
   _sourceName: 'iconic terminal',
   category: 'Community',
   light: {

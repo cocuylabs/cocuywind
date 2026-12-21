@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPurplePopinsCmlvfbTheme = defineTheme({
   name: 'community-purple-popins-cmlvfb',
-  label: 'Purple Poppins',
   _sourceName: 'Purple Popins',
   category: 'Community',
   light: {

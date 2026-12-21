@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityThemeCmlpl5Cmlpl5Theme = defineTheme({
   name: 'community-theme-cmlpl5-cmlpl5',
-  label: 'Theme Cmlpl5',
   _sourceName: '世界之外',
   category: 'Community',
   light: {

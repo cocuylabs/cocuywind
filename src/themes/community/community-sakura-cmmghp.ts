@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communitySakuraCmmghpTheme = defineTheme({
   name: 'community-sakura-cmmghp',
-  label: 'Sakura',
   _sourceName: 'sakura',
   category: 'Community',
   light: {

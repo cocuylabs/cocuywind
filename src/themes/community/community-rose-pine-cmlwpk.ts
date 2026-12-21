@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityRosePineCmlwpkTheme = defineTheme({
   name: 'community-rose-pine-cmlwpk',
-  label: 'Rose Pine',
   _sourceName: 'Rose Pine',
   category: 'Community',
   light: {

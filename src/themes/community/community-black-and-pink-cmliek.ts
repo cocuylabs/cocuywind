@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityBlackAndPinkCmliekTheme = defineTheme({
   name: 'community-black-and-pink-cmliek',
-  label: 'Black And Pink',
   _sourceName: 'Black and pink ',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityJsTsAdventOfCodeCmlr31Theme = defineTheme({
   name: 'community-js-ts-advent-of-code-cmlr31',
-  label: 'Js/ts Advent Of Code',
   _sourceName: 'JS/TS Advent of Code',
   category: 'Community',
   light: {

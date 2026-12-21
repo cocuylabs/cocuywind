@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const tealTheme = defineTheme({
   name: 'teal',
-  label: 'Teal',
   light: {
     background:          'teal-50',
     foreground:          'teal-950',

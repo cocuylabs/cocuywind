@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityCelestialCmm720Theme = defineTheme({
   name: 'community-celestial-cmm720',
-  label: 'Celestial',
   _sourceName: 'Celestial',
   category: 'Community',
   light: {

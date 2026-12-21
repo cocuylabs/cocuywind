@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityNlanCmli81Theme = defineTheme({
   name: 'community-nlan-cmli81',
-  label: 'NLAN',
   _sourceName: 'NLAN',
   category: 'Community',
   light: {

@@ -7,7 +7,7 @@ There are exactly two integration roles: **admin panel** (writes themes) and **c
 
 ## The boundary: `StoredTheme`
 
-`StoredTheme` is the only value that crosses the wire. It is plain JSON — always pre-resolved CSS strings, never Tailwind token refs or library internals. Consumer apps never need `cocuywind` as a runtime dependency.
+`StoredTheme` is the only value that crosses the wire. It is plain JSON — always pre-resolved CSS strings, never Tailwind token refs or library internals. Because a dashboard user writes it and a public page interpolates it into a `<style>` element, consumers render it only through `storedThemeToCSS` / `themeCssVars`, which validate every value first.
 
 ```
 Admin panel                  Database              Consumer app
@@ -36,8 +36,9 @@ A `StoredTheme` bundles two independent concerns that were set separately in the
 
 ### Required dependency
 ```
-cocuywind          (runtime)
-cocuywind/react    (runtime, for ThemePicker + ThemeProvider)
+cocuywind                (runtime, exact version — the same one every consumer uses)
+cocuywind/react          (runtime, for ThemePicker + ThemeProvider)
+@radix-ui/react-select   (optional peer — only when you use cocuywind/react)
 ```
 
 ### Minimal integration
@@ -90,7 +91,7 @@ function ThemeSettings() {
 | `allowCustom` | `boolean` | `false` | Show custom color pickers (primary / secondary / neutral) |
 | `sections` | `ThemePickerSection[]` | `[]` | Style sections to render: `'fonts' \| 'patterns' \| 'radius' \| 'background'` |
 | `locale` | `'en' \| 'es' \| 'pt'` | `'en'` | Display language for preset labels |
-| `labels` | `Record<string, Record<string, string>>` | — | Translated preset name overrides |
+| `labels` | `Record<string, Record<string, string>>` | — | Preset name overrides; names default to `themeLabel(name, locale)` |
 | `className` | `string` | — | CSS class on the root element |
 
 ### Custom palette controls
@@ -141,8 +142,8 @@ adjustVividness(theme, 0.6)
 ```ts
 import { createTheme } from 'cocuywind'
 
-createTheme({ name: 'ocean', label: 'Ocean', primary: 'blue', vividness: 'elegant' })
-createTheme({ name: 'ocean', label: 'Ocean', primary: 'blue', vividness: 0.8 })
+createTheme({ name: 'ocean', primary: 'blue', vividness: 'elegant' })
+createTheme({ name: 'ocean', primary: 'blue', vividness: 0.8 })
 ```
 
 The factor is stored in `_generatorConfig.vividness` and the preset name (if a named preset was used) in `_generatorConfig.vividnessPreset`, enabling lossless round-trip through serialize → DB → deserialize.
@@ -210,7 +211,8 @@ The relevant metadata fields on `StoredTheme` (all prefixed `_` — do not depen
 ### Rules
 - Always call `serializeTheme(theme)` before saving — never persist a raw `Theme` object. `Theme` may contain `TailwindToken` refs (`'blue-600'`) that consumer apps cannot resolve.
 - The DB column should store the full `StoredTheme` JSON, not just the styles. The `_` metadata fields are needed for edit round-trips.
-- Before passing a stored theme to `deserializeTheme` (e.g. loading it into the picker for editing), validate it first with `validateStoredTheme(stored)`.
+- Validate on the server before saving: reject a `StoredTheme` that fails `validateStoredTheme(stored)`. Before passing a stored theme to `deserializeTheme` (e.g. loading it into the picker for editing), read it with `parseStoredTheme(json)`.
+- For a live preview, apply `themeCssVars(serializeTheme(theme), mode, { pattern })` inline — it is the same map `storedThemeToCSS` writes for the saved page, so preview and page cannot drift. `pattern: false` emits explicit off-values so a stale pattern is cleared.
 - `ThemeProvider` handles dark mode, localStorage persistence, and FOUC prevention automatically — do not manage CSS vars manually alongside it.
 - `ThemeProvider` automatically injects a Google Fonts `<link>` tag when the active theme has a Google Font. Do not add font `<link>` tags manually for themes managed by the provider.
 
@@ -219,23 +221,17 @@ The relevant metadata fields on `StoredTheme` (all prefixed `_` — do not depen
 ## Consumer app (Astro, React storefront, etc.)
 
 ### Required dependency
-None. `storedThemeToCSS` can be inlined as a helper if you want zero deps. If you already have `cocuywind` available, import it directly.
+`cocuywind` (server-only is enough), at the exact version the admin panel uses. Do not re-implement `storedThemeToCSS`: it is where the validation lives.
 
-### Validating a stored theme
-
-Before passing untrusted data (from DB, API, user upload) to `storedThemeToCSS` or `deserializeTheme`, validate it:
+### Reading a stored theme
 
 ```ts
-import { validateStoredTheme } from 'cocuywind'
+import { parseStoredTheme } from 'cocuywind'
 
-const result = validateStoredTheme(stored)
-if (!result.valid) {
-  console.error('Invalid theme:', result.errors)
-  // fall back to default theme
-}
+const stored = parseStoredTheme(row.style) // null → render your default theme
 ```
 
-`validateStoredTheme` checks that all 19 required tokens are present in both `styles.light` and `styles.dark`, and that `name`, `label`, and `radius` are non-empty strings. Returns `{ valid: boolean, errors: string[] }`.
+`parseStoredTheme` accepts JSON text or a parsed value and returns `null` unless `validateStoredTheme` passes. The validator checks shapes, not a blocklist: every one of the 19 tokens in both modes is a color the library can parse (oklch, hex, rgb, hsl) and no other keys exist; fonts and radius match strict patterns; the pattern is a known type with in-range opacity; `backgroundImage` is an `https:` or `data:image` URL. None of those allow `;`, `{`, `}`, `<`, `>` or `\`. `storedThemeToCSS` returns `''` and `themeCssVars` returns `null` for an invalid theme, so a bad row degrades to the default theme instead of reaching the page.
 
 ### What `storedThemeToCSS` gives you
 
@@ -246,10 +242,12 @@ Calling `storedThemeToCSS(stored)` produces CSS that:
 - Also sets `--font-body-scale`, `--font-body-tracking`, `--font-heading-scale`, `--font-heading-tracking` when the font needs optical correction (see `FONT_ADJUSTMENTS`)
 - Emits `:root { font-family: var(--font-body); }` only when a body font is set
 - Always emits `h1, h2, h3, h4, h5, h6 { font-family: var(--font-heading, inherit); }` (the `inherit` fallback means headings inherit body font when no heading font is set)
-- Sets a theme-aware elevation scale: `--shadow-color` (foreground-tinted; near-black in `.dark`) and `--shadow-sm/md/lg/xl` — use `box-shadow: var(--shadow-md)` or Tailwind `shadow-md` (mapped in `@theme inline`)
+- Sets the radius scale `--radius-sm/md/lg/xl` and a theme-aware elevation scale: `--shadow-color` (foreground-tinted; near-black in `.dark`) and `--shadow-sm/md/lg/xl` — use `box-shadow: var(--shadow-md)`, or Tailwind `shadow-md` once your stylesheet includes `TAILWIND_THEME_BRIDGE`
+- Contains no `@theme` block: that is build-time Tailwind CSS and does nothing in a runtime `<style>`. Copy `TAILWIND_THEME_BRIDGE` (an `@theme inline { … }` string) into the stylesheet Tailwind compiles
 - Re-emits pattern vars in `.dark { }` when the stored pattern has `darkOpacity`
 - Appends `@media (forced-colors: active), (prefers-contrast: more)` that disables `--pattern-image` / `--bg-image` for high-contrast users
 - Does **not** emit a body background rule — you own that (see below)
+- Is exactly `themeCssVars(stored, 'light')` in `:root` plus the keys that differ in `themeCssVars(stored, 'dark')` in `.dark`
 
 ### Astro (recommended pattern)
 
@@ -348,45 +346,6 @@ solid color        ← var(--background)  [background-color fallback]
 
 Both `--pattern-image` and `--bg-image` default to `none` when not set, so the body background rule is safe to include unconditionally — it degrades to just `background-color: var(--background)` when neither is active.
 
-### Dep-free inline helper
-
-If you cannot or do not want to depend on `cocuywind`, this is the full consumer contract:
-
-```ts
-function storedThemeToCSS(stored) {
-  const vars = (tokens) =>
-    Object.entries(tokens).map(([k, v]) => {
-      const key = k.replace(/([A-Z])/g, '-$1').toLowerCase()
-      return `  --${key}: ${v};`
-    }).join('\n')
-
-  const r = stored.radius ?? '0.5rem'
-  const fontBody    = stored.fonts?.body    ? `  --font-body: ${stored.fonts.body};\n  --font-sans: var(--font-body);` : ''
-  const fontHeading = stored.fonts?.heading ? `  --font-heading: ${stored.fonts.heading};` : ''
-  const bodyRule    = stored.fonts?.body    ? `:root { font-family: var(--font-body); }`   : ''
-  const headingRule = `h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading, inherit); }` // always emitted
-
-  // Pattern vars (always emitted so CSS fallbacks work)
-  const patternImage    = stored.pattern?.type && stored.pattern.type !== 'none'
-    ? `  /* pattern resolved by cocuywind — use storedThemeToCSS from the lib */`
-    : `  --pattern-image: none;\n  --pattern-size: auto;`
-  const bgImage = stored.backgroundImage
-    ? `  --bg-image: ${stored.backgroundImage};`
-    : `  --bg-image: none;`
-
-  return [
-    `:root {\n${vars(stored.styles.light)}\n  --radius: ${r};\n${fontBody}\n${fontHeading}\n${patternImage}\n${bgImage}\n}`,
-    bodyRule,
-    headingRule,
-    `.dark {\n${vars(stored.styles.dark)}\n}`,
-  ].filter(Boolean).join('\n')
-}
-```
-
-> **Note:** Pattern CSS generation (SVG noise, conic-gradient checkerboard, etc.) requires the full library. For pattern support without a dep, use `storedThemeToCSS` from `cocuywind` directly.
-
-> **Note:** The font adjustment CSS vars (`--font-heading-scale`, `--font-body-scale`, `--font-heading-tracking`, `--font-body-tracking`) require looking up `FONT_ADJUSTMENTS` from the library — they are not reproducible without it. The inline helper above omits them.
-
 ### Rules
 - Treat `stored.styles.light` and `stored.styles.dark` as opaque bags of CSS var values — do not read individual token keys for business logic.
 - Apply the CSS as early as possible (in `<head>`) to prevent a flash of unstyled content.
@@ -399,8 +358,7 @@ function storedThemeToCSS(stored) {
 
 ```ts
 interface StoredTheme {
-  name: string
-  label: string
+  name: string                      // display name: themeLabel(name, locale)
   styles: {
     light: Record<string, string>   // 19 CSS var values, e.g. { background: 'oklch(...)' }
     dark:  Record<string, string>
@@ -502,6 +460,7 @@ Skipping this fails **silently and partially**: classes your own source also use
 | `tweakcnThemes` | 37 TweakCN ports | Yes |
 | `tailwindBasicThemes` | 17 basic (subset of `builtinThemes`) | Yes (via builtin) |
 | `communityThemes` | User-submitted, generated by sync script | **No — opt-in** |
+| `recommendedThemes` | 8 complete looks (colors, fonts, radius), AA in both modes | No — derived from the catalogs above |
 
 Catalogs are **palette-only** — they define colors and radius. Fonts, patterns, and background images are set by the admin on top of whatever palette they choose.
 
@@ -522,9 +481,23 @@ const palettes = [...builtinThemes, ...communityThemes]
 <ThemePicker themes={palettes} ... />
 ```
 
+### Names
+
+Themes carry no display name. `themeLabel(name, locale)` reads it from `THEME_LABELS` (en/es/pt, falling back to English, then to the machine name) — the i18n JSON files are the only place names live.
+
+### Contrast
+
+- `contrastReport(theme)` lists every pair a theme must meet in both modes — the eight text pairs (4.5:1), the focus ring and the main button (`primary` on `background`, 3:1) — with ratios and `passes: { light, dark }`.
+- `ensureThemeContrast(theme)` returns `{ theme, adjusted }`: the repaired theme (the same object when nothing failed) and every token it moved, `{ mode, token, from, to }`. Use `adjusted.length > 0` to tell the user a palette was adjusted.
+- `THEME_CONTRAST[name]` is that report's `passes`, precomputed for every catalog theme as shipped. Filter or badge palettes with it instead of computing contrast at load time.
+
 Each `Theme` has a `category` field (`'Basic' | 'Curated' | 'TweakCN'`) if you want to build your own grouped UI, but `ThemePicker` does not group by it — the default picker is intentionally flat.
 
 ---
+
+## Versions
+
+cocuywind is published to npm; consumers pin the **exact** version (`"cocuywind": "0.2.0"`, no `^`), and every app that renders the same `StoredTheme` uses the same version — the preview and the saved page then run the same code. A release is `pnpm version <x> && git push --follow-tags`; CI publishes the tag. `COCUYWIND_VERSION` is the package version, for checking what is live.
 
 ## Stability guarantees
 

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPlayableCmli0kTheme = defineTheme({
   name: 'community-playable-cmli0k',
-  label: 'Playable',
   _sourceName: 'playable',
   category: 'Community',
   light: {

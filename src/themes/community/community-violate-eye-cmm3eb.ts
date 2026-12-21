@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityViolateEyeCmm3ebTheme = defineTheme({
   name: 'community-violate-eye-cmm3eb',
-  label: 'Violate Eye',
   _sourceName: 'Violate eye',
   category: 'Community',
   light: {

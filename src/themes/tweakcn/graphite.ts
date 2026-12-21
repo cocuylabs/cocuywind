@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const graphiteTheme = defineTheme({
   name: 'graphite',
-  label: 'Graphite',
   light: {
     background:          raw('oklch(0.97 0.002 240)'),
     foreground:          raw('oklch(0.18 0.008 240)'),

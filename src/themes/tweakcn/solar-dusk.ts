@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const solarDuskTheme = defineTheme({
   name: 'solar-dusk',
-  label: 'Solar Dusk',
   light: {
     background:          raw('oklch(0.975 0.015 60)'),
     foreground:          raw('oklch(0.2 0.04 40)'),

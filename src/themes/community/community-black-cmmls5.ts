@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityBlackCmmls5Theme = defineTheme({
   name: 'community-black-cmmls5',
-  label: 'Black',
   _sourceName: 'Black',
   category: 'Community',
   light: {

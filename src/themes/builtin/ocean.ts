@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const oceanTheme = defineTheme({
   name: 'ocean',
-  label: 'Ocean Blue',
   light: {
     background:          'slate-50',
     foreground:          'slate-950',

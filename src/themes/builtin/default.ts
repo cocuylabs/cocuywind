@@ -2,7 +2,6 @@ import { defineTheme } from '../../factory.js'
 
 export const defaultTheme = defineTheme({
   name: 'default',
-  label: 'Default',
   light: {
     background:          'zinc-50',
     foreground:          'zinc-950',

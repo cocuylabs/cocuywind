@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityFlatPink2CmlieoTheme = defineTheme({
   name: 'community-flat-pink-2-cmlieo',
-  label: 'Flat Pink 2',
   _sourceName: 'Flat pink 2',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityVraiDeliceCmm3srTheme = defineTheme({
   name: 'community-vrai-delice-cmm3sr',
-  label: 'Vrai Delice',
   _sourceName: 'vrai delice',
   category: 'Community',
   light: {

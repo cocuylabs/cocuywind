@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityProfessionalThemeCmluajTheme = defineTheme({
   name: 'community-professional-theme-cmluaj',
-  label: 'Professional Theme',
   _sourceName: 'Professional Theme',
   category: 'Community',
   light: {

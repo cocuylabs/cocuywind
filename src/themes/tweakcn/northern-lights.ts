@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const northernLightsTheme = defineTheme({
   name: 'northern-lights',
-  label: 'Northern Lights',
   light: {
     background:          raw('oklch(0.97 0.015 195)'),
     foreground:          raw('oklch(0.18 0.04 210)'),

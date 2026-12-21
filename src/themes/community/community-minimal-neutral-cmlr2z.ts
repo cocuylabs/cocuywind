@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityMinimalNeutralCmlr2zTheme = defineTheme({
   name: 'community-minimal-neutral-cmlr2z',
-  label: 'Minimal Neutral',
   _sourceName: 'Minimal Neutral',
   category: 'Community',
   light: {

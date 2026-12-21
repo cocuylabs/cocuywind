@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityDomiaCmlz4gTheme = defineTheme({
   name: 'community-domia-cmlz4g',
-  label: 'DOMIA',
   _sourceName: 'DOMIA',
   category: 'Community',
   light: {

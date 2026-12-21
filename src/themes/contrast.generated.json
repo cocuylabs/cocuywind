@@ -1,0 +1,962 @@
+{
+  "amber": {
+    "light": true,
+    "dark": true
+  },
+  "amber-minimal": {
+    "light": false,
+    "dark": true
+  },
+  "amethyst-haze": {
+    "light": true,
+    "dark": true
+  },
+  "bistro": {
+    "light": true,
+    "dark": true
+  },
+  "bold-tech": {
+    "light": false,
+    "dark": true
+  },
+  "bubblegum": {
+    "light": false,
+    "dark": false
+  },
+  "cafe": {
+    "light": true,
+    "dark": true
+  },
+  "caffeine": {
+    "light": false,
+    "dark": false
+  },
+  "candy": {
+    "light": true,
+    "dark": true
+  },
+  "candyland": {
+    "light": false,
+    "dark": false
+  },
+  "carnival": {
+    "light": true,
+    "dark": true
+  },
+  "catppuccin": {
+    "light": false,
+    "dark": false
+  },
+  "clasico": {
+    "light": true,
+    "dark": true
+  },
+  "claude": {
+    "light": false,
+    "dark": false
+  },
+  "claymorphism": {
+    "light": false,
+    "dark": false
+  },
+  "clean-slate": {
+    "light": false,
+    "dark": false
+  },
+  "community-1-cmlwi5": {
+    "light": false,
+    "dark": false
+  },
+  "community-2077-cmledj": {
+    "light": false,
+    "dark": true
+  },
+  "community-3d-vintage-paper-cmm7uq": {
+    "light": false,
+    "dark": false
+  },
+  "community-53-cmmp8a": {
+    "light": false,
+    "dark": false
+  },
+  "community-a-cmmm59": {
+    "light": false,
+    "dark": false
+  },
+  "community-agora-events-cmlpmf": {
+    "light": false,
+    "dark": true
+  },
+  "community-aldo-rebelo-admin-cmlwgg": {
+    "light": true,
+    "dark": false
+  },
+  "community-alpine-cmlecl": {
+    "light": false,
+    "dark": false
+  },
+  "community-altar-v1-cmmadl": {
+    "light": false,
+    "dark": false
+  },
+  "community-altar-v1-invert-cmmaeo": {
+    "light": false,
+    "dark": false
+  },
+  "community-amber-mono-2-0-cmlpw7": {
+    "light": false,
+    "dark": false
+  },
+  "community-apex-cmlf55": {
+    "light": false,
+    "dark": false
+  },
+  "community-artefactory-cmm3xr": {
+    "light": false,
+    "dark": true
+  },
+  "community-aryze-colors-2026-v2-cmmkfw": {
+    "light": true,
+    "dark": true
+  },
+  "community-astrovista-cmlk70": {
+    "light": false,
+    "dark": false
+  },
+  "community-autoblog-cmlpf8": {
+    "light": false,
+    "dark": false
+  },
+  "community-bain-design-system-cmm5y6": {
+    "light": false,
+    "dark": false
+  },
+  "community-beso-colors-cmltho": {
+    "light": false,
+    "dark": false
+  },
+  "community-best-deisgne-ui-ux-shadcn-cmmsal": {
+    "light": false,
+    "dark": false
+  },
+  "community-better-light-theme-supabase-cmmdxi": {
+    "light": false,
+    "dark": false
+  },
+  "community-black-and-pink-cmliek": {
+    "light": false,
+    "dark": false
+  },
+  "community-black-cmmls5": {
+    "light": false,
+    "dark": false
+  },
+  "community-blue-cmmgxu": {
+    "light": false,
+    "dark": false
+  },
+  "community-blue-orange-cmm5x6": {
+    "light": false,
+    "dark": false
+  },
+  "community-blue-yellow-warn-ugly-af-in-light-mode-cmljx1": {
+    "light": false,
+    "dark": false
+  },
+  "community-bold-wikipedia-cmlmpb": {
+    "light": false,
+    "dark": true
+  },
+  "community-brownie-cmlr31": {
+    "light": false,
+    "dark": false
+  },
+  "community-brownies-cmlkz0": {
+    "light": true,
+    "dark": true
+  },
+  "community-burgundy-cmle93": {
+    "light": true,
+    "dark": false
+  },
+  "community-caffein-thheme-cmmhks": {
+    "light": false,
+    "dark": false
+  },
+  "community-carbon-ember-cmlf2h": {
+    "light": false,
+    "dark": true
+  },
+  "community-caser-cmm6p0": {
+    "light": false,
+    "dark": false
+  },
+  "community-catppuccin-mocha-cmm3nh": {
+    "light": false,
+    "dark": true
+  },
+  "community-celestial-cmm720": {
+    "light": false,
+    "dark": false
+  },
+  "community-chalk-cmmjgo": {
+    "light": false,
+    "dark": false
+  },
+  "community-claude-blu-2-cmmead": {
+    "light": false,
+    "dark": false
+  },
+  "community-claude-cmlm0b": {
+    "light": false,
+    "dark": false
+  },
+  "community-claude-cmlr30": {
+    "light": false,
+    "dark": false
+  },
+  "community-claude-renk-paleti-v1-0-cmm9i1": {
+    "light": false,
+    "dark": false
+  },
+  "community-course-app-cmmnnr": {
+    "light": false,
+    "dark": false
+  },
+  "community-cwh-learning-cmlpfa": {
+    "light": false,
+    "dark": false
+  },
+  "community-damon-cmlw7u": {
+    "light": false,
+    "dark": true
+  },
+  "community-dark-forge-cmlf2k": {
+    "light": false,
+    "dark": false
+  },
+  "community-de-sarann-villa-cmmni6": {
+    "light": false,
+    "dark": false
+  },
+  "community-de-swiss-design-cmlure": {
+    "light": true,
+    "dark": false
+  },
+  "community-deep-purple-cmlh1j": {
+    "light": false,
+    "dark": false
+  },
+  "community-designbyte-cmlpf5": {
+    "light": false,
+    "dark": false
+  },
+  "community-diby-cmlhru": {
+    "light": false,
+    "dark": false
+  },
+  "community-diby-orange-cmlhrv": {
+    "light": false,
+    "dark": false
+  },
+  "community-domia-cmlz4g": {
+    "light": false,
+    "dark": false
+  },
+  "community-emerald-cmli3u": {
+    "light": false,
+    "dark": false
+  },
+  "community-enterprise-mod-2-cmlva5": {
+    "light": false,
+    "dark": false
+  },
+  "community-eslinks-cmmaoe": {
+    "light": false,
+    "dark": true
+  },
+  "community-essw-cmmphm": {
+    "light": false,
+    "dark": true
+  },
+  "community-examdedo-cmlpf1": {
+    "light": false,
+    "dark": true
+  },
+  "community-flat-pink-2-cmlieo": {
+    "light": true,
+    "dark": false
+  },
+  "community-gold-cmlf3x": {
+    "light": false,
+    "dark": false
+  },
+  "community-greattings-cmlfwc": {
+    "light": false,
+    "dark": true
+  },
+  "community-green-with-yellow-theme-cmlewm": {
+    "light": false,
+    "dark": true
+  },
+  "community-greenbarbequeue-cmm9ae": {
+    "light": false,
+    "dark": false
+  },
+  "community-hyper-red-cmliel": {
+    "light": false,
+    "dark": false
+  },
+  "community-iconic-terminal-cmmhiu": {
+    "light": false,
+    "dark": false
+  },
+  "community-imhicihu-cmmp28": {
+    "light": false,
+    "dark": false
+  },
+  "community-india-cmlpfe": {
+    "light": false,
+    "dark": false
+  },
+  "community-infoseer-cmmcv8": {
+    "light": false,
+    "dark": false
+  },
+  "community-itadori-yuji-cmmhf9": {
+    "light": false,
+    "dark": false
+  },
+  "community-jamaica-cmlh1c": {
+    "light": false,
+    "dark": true
+  },
+  "community-jknm-cmmrfz": {
+    "light": false,
+    "dark": false
+  },
+  "community-js-ts-advent-of-code-cmlr31": {
+    "light": false,
+    "dark": false
+  },
+  "community-kedokteran-cmmc4g": {
+    "light": false,
+    "dark": true
+  },
+  "community-kupikod-cmleua": {
+    "light": false,
+    "dark": false
+  },
+  "community-lara-cmm277": {
+    "light": false,
+    "dark": false
+  },
+  "community-lastchat-cmmi2x": {
+    "light": false,
+    "dark": false
+  },
+  "community-lavanda-cmmis1": {
+    "light": false,
+    "dark": false
+  },
+  "community-leadgen-cmle6z": {
+    "light": false,
+    "dark": false
+  },
+  "community-light-green-cmlhfq": {
+    "light": false,
+    "dark": true
+  },
+  "community-lime-green-dhamaka-cmm7ct": {
+    "light": false,
+    "dark": true
+  },
+  "community-limes-cmliem": {
+    "light": false,
+    "dark": false
+  },
+  "community-logisticone-cmm0zk": {
+    "light": true,
+    "dark": false
+  },
+  "community-m-cmlgp0": {
+    "light": false,
+    "dark": false
+  },
+  "community-magic-2-cmmsz6": {
+    "light": false,
+    "dark": false
+  },
+  "community-magic-3-cmmt0a": {
+    "light": false,
+    "dark": false
+  },
+  "community-manga-vibe-cmlr32": {
+    "light": false,
+    "dark": false
+  },
+  "community-meta-mask-geist-cmlf9r": {
+    "light": false,
+    "dark": false
+  },
+  "community-minimal-neutral-cmlr2z": {
+    "light": false,
+    "dark": false
+  },
+  "community-moss-cmmi1g": {
+    "light": false,
+    "dark": true
+  },
+  "community-mt-cmmdl8": {
+    "light": false,
+    "dark": true
+  },
+  "community-mx-brutalist-cmllfv": {
+    "light": false,
+    "dark": false
+  },
+  "community-my-aweasome-theme-cmlxzf": {
+    "light": false,
+    "dark": false
+  },
+  "community-my-theme-cmm24g": {
+    "light": false,
+    "dark": false
+  },
+  "community-nlan-cmli81": {
+    "light": true,
+    "dark": false
+  },
+  "community-nubanck-cmlf40": {
+    "light": false,
+    "dark": false
+  },
+  "community-nxtbet-quadra-inspired-cmmaea": {
+    "light": false,
+    "dark": false
+  },
+  "community-offworld-cmlpw4": {
+    "light": false,
+    "dark": false
+  },
+  "community-oikwee-cmmb8l": {
+    "light": false,
+    "dark": true
+  },
+  "community-old-school-cmlx21": {
+    "light": false,
+    "dark": false
+  },
+  "community-openprofile-cmlpf8": {
+    "light": false,
+    "dark": false
+  },
+  "community-orient-cmlzhg": {
+    "light": false,
+    "dark": false
+  },
+  "community-orio-design-system-cmm1ri": {
+    "light": false,
+    "dark": false
+  },
+  "community-palm-cmlotm": {
+    "light": true,
+    "dark": false
+  },
+  "community-papaya-cmmgxh": {
+    "light": true,
+    "dark": false
+  },
+  "community-party-rock-cmlqxf": {
+    "light": false,
+    "dark": false
+  },
+  "community-pasteelement2-cmlpfh": {
+    "light": false,
+    "dark": false
+  },
+  "community-playable-cmli0k": {
+    "light": false,
+    "dark": false
+  },
+  "community-polaris-cmmr3s": {
+    "light": false,
+    "dark": false
+  },
+  "community-poppy-1-cmlmc0": {
+    "light": false,
+    "dark": true
+  },
+  "community-porfolio-theme-cmler0": {
+    "light": false,
+    "dark": false
+  },
+  "community-professional-theme-cmluaj": {
+    "light": false,
+    "dark": false
+  },
+  "community-purple-popins-cmlvfb": {
+    "light": false,
+    "dark": false
+  },
+  "community-purple-rain-cmlh1l": {
+    "light": false,
+    "dark": false
+  },
+  "community-purple-soft-popins-cmlwku": {
+    "light": false,
+    "dark": false
+  },
+  "community-purples-cmlien": {
+    "light": false,
+    "dark": false
+  },
+  "community-qrafthive-cmlk6w": {
+    "light": false,
+    "dark": false
+  },
+  "community-remedy-s-control-cmmszc": {
+    "light": false,
+    "dark": false
+  },
+  "community-resolveai-app-cmmchq": {
+    "light": false,
+    "dark": false
+  },
+  "community-retro-2-cmm2e2": {
+    "light": false,
+    "dark": false
+  },
+  "community-retro-cmm2d5": {
+    "light": false,
+    "dark": false
+  },
+  "community-rewaff-cmmm3h": {
+    "light": false,
+    "dark": false
+  },
+  "community-roboto-modern-cmlwxa": {
+    "light": false,
+    "dark": false
+  },
+  "community-rose-pine-cmlwpk": {
+    "light": false,
+    "dark": true
+  },
+  "community-s3karo-cmlpf0": {
+    "light": false,
+    "dark": true
+  },
+  "community-sage-green-cmlf70": {
+    "light": false,
+    "dark": true
+  },
+  "community-sakura-cmmghp": {
+    "light": false,
+    "dark": false
+  },
+  "community-sandstone-cmmi1p": {
+    "light": false,
+    "dark": false
+  },
+  "community-service-hub-theme-cmmmrn": {
+    "light": false,
+    "dark": true
+  },
+  "community-sesi-theme-2-cmmmkb": {
+    "light": false,
+    "dark": false
+  },
+  "community-shopify-red-cmmaba": {
+    "light": false,
+    "dark": true
+  },
+  "community-sky-cmmjha": {
+    "light": false,
+    "dark": false
+  },
+  "community-something-cmmmy7": {
+    "light": false,
+    "dark": false
+  },
+  "community-spacelinear-cmm4ya": {
+    "light": false,
+    "dark": false
+  },
+  "community-stella-cmm2mf": {
+    "light": false,
+    "dark": true
+  },
+  "community-styrene-cmlybu": {
+    "light": false,
+    "dark": true
+  },
+  "community-styrenedark-cmly9d": {
+    "light": false,
+    "dark": true
+  },
+  "community-sukuna-cmmhf8": {
+    "light": true,
+    "dark": false
+  },
+  "community-sulav-theme-cmmf66": {
+    "light": false,
+    "dark": true
+  },
+  "community-t2-cmm85y": {
+    "light": true,
+    "dark": false
+  },
+  "community-teal-hue-cmm599": {
+    "light": false,
+    "dark": true
+  },
+  "community-terminal-cmll24": {
+    "light": false,
+    "dark": false
+  },
+  "community-terminal-cmlmsn": {
+    "light": false,
+    "dark": false
+  },
+  "community-terminal-dark-russian-cmmljk": {
+    "light": true,
+    "dark": false
+  },
+  "community-terminal-muted-cmlvaz": {
+    "light": false,
+    "dark": true
+  },
+  "community-tersk-cmmlwi": {
+    "light": false,
+    "dark": false
+  },
+  "community-test-cmlpfc": {
+    "light": false,
+    "dark": false
+  },
+  "community-theme-cmlpl5-cmlpl5": {
+    "light": false,
+    "dark": false
+  },
+  "community-tiesen-cmliib": {
+    "light": false,
+    "dark": false
+  },
+  "community-twitter-cmlznl": {
+    "light": false,
+    "dark": false
+  },
+  "community-uv-day-cmmfg9": {
+    "light": false,
+    "dark": false
+  },
+  "community-v2-cmlofg": {
+    "light": false,
+    "dark": false
+  },
+  "community-vermillion-cmmtjp": {
+    "light": false,
+    "dark": false
+  },
+  "community-vescrow-1-2-cmlhpn": {
+    "light": true,
+    "dark": false
+  },
+  "community-violate-eye-cmm3eb": {
+    "light": false,
+    "dark": false
+  },
+  "community-vivid-sky-cmmjjm": {
+    "light": false,
+    "dark": false
+  },
+  "community-vrai-delice-cmm3sr": {
+    "light": false,
+    "dark": false
+  },
+  "community-vtron-cmlpfk": {
+    "light": false,
+    "dark": false
+  },
+  "community-whatsapp-cmmbmn": {
+    "light": false,
+    "dark": false
+  },
+  "community-woodforge-9-cmmhug": {
+    "light": false,
+    "dark": false
+  },
+  "community-zen-inspired-theme-cmlm0c": {
+    "light": false,
+    "dark": false
+  },
+  "cosmic-night": {
+    "light": false,
+    "dark": true
+  },
+  "cyberpunk": {
+    "light": true,
+    "dark": true
+  },
+  "default": {
+    "light": true,
+    "dark": true
+  },
+  "doom-64": {
+    "light": false,
+    "dark": false
+  },
+  "dusk": {
+    "light": true,
+    "dark": true
+  },
+  "elegant-luxury": {
+    "light": false,
+    "dark": true
+  },
+  "forest": {
+    "light": true,
+    "dark": true
+  },
+  "glacier": {
+    "light": true,
+    "dark": true
+  },
+  "graphite": {
+    "light": false,
+    "dark": false
+  },
+  "harvest": {
+    "light": true,
+    "dark": true
+  },
+  "huerta": {
+    "light": true,
+    "dark": true
+  },
+  "indigo": {
+    "light": true,
+    "dark": true
+  },
+  "kodama-grove": {
+    "light": false,
+    "dark": false
+  },
+  "lagoon": {
+    "light": true,
+    "dark": true
+  },
+  "marisqueria": {
+    "light": true,
+    "dark": true
+  },
+  "matcha": {
+    "light": true,
+    "dark": true
+  },
+  "midnight": {
+    "light": true,
+    "dark": true
+  },
+  "midnight-bloom": {
+    "light": true,
+    "dark": false
+  },
+  "mocha-mousse": {
+    "light": false,
+    "dark": false
+  },
+  "modern-minimal": {
+    "light": false,
+    "dark": false
+  },
+  "nature": {
+    "light": false,
+    "dark": false
+  },
+  "neo-brutalism": {
+    "light": false,
+    "dark": true
+  },
+  "northern-lights": {
+    "light": false,
+    "dark": false
+  },
+  "notebook": {
+    "light": true,
+    "dark": false
+  },
+  "obsidian": {
+    "light": true,
+    "dark": true
+  },
+  "ocean": {
+    "light": true,
+    "dark": true
+  },
+  "ocean-breeze": {
+    "light": false,
+    "dark": false
+  },
+  "parrilla": {
+    "light": true,
+    "dark": true
+  },
+  "pastel-dreams": {
+    "light": false,
+    "dark": false
+  },
+  "perpetuity": {
+    "light": false,
+    "dark": false
+  },
+  "quantum-rose": {
+    "light": false,
+    "dark": false
+  },
+  "redwood": {
+    "light": true,
+    "dark": true
+  },
+  "retro-arcade": {
+    "light": true,
+    "dark": true
+  },
+  "rose": {
+    "light": true,
+    "dark": true
+  },
+  "sakura": {
+    "light": true,
+    "dark": true
+  },
+  "solar-dusk": {
+    "light": false,
+    "dark": false
+  },
+  "starry-night": {
+    "light": true,
+    "dark": true
+  },
+  "sunset": {
+    "light": true,
+    "dark": true
+  },
+  "sunset-horizon": {
+    "light": false,
+    "dark": false
+  },
+  "supabase": {
+    "light": true,
+    "dark": false
+  },
+  "t3-chat": {
+    "light": false,
+    "dark": false
+  },
+  "tangerine": {
+    "light": false,
+    "dark": false
+  },
+  "taqueria": {
+    "light": true,
+    "dark": true
+  },
+  "teal": {
+    "light": true,
+    "dark": true
+  },
+  "terracotta": {
+    "light": true,
+    "dark": true
+  },
+  "tomato": {
+    "light": true,
+    "dark": true
+  },
+  "trattoria": {
+    "light": true,
+    "dark": true
+  },
+  "tw-amber": {
+    "light": true,
+    "dark": true
+  },
+  "tw-blue": {
+    "light": true,
+    "dark": true
+  },
+  "tw-cyan": {
+    "light": true,
+    "dark": true
+  },
+  "tw-emerald": {
+    "light": true,
+    "dark": true
+  },
+  "tw-fuchsia": {
+    "light": true,
+    "dark": true
+  },
+  "tw-green": {
+    "light": true,
+    "dark": true
+  },
+  "tw-indigo": {
+    "light": true,
+    "dark": true
+  },
+  "tw-lime": {
+    "light": true,
+    "dark": true
+  },
+  "tw-orange": {
+    "light": true,
+    "dark": true
+  },
+  "tw-pink": {
+    "light": true,
+    "dark": true
+  },
+  "tw-purple": {
+    "light": true,
+    "dark": true
+  },
+  "tw-red": {
+    "light": true,
+    "dark": true
+  },
+  "tw-rose": {
+    "light": true,
+    "dark": true
+  },
+  "tw-sky": {
+    "light": true,
+    "dark": true
+  },
+  "tw-teal": {
+    "light": true,
+    "dark": true
+  },
+  "tw-violet": {
+    "light": true,
+    "dark": true
+  },
+  "tw-yellow": {
+    "light": true,
+    "dark": true
+  },
+  "twitter": {
+    "light": false,
+    "dark": true
+  },
+  "vintage-paper": {
+    "light": true,
+    "dark": false
+  },
+  "violet-bloom": {
+    "light": false,
+    "dark": true
+  }
+}

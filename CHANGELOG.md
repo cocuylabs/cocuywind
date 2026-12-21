@@ -1,5 +1,48 @@
 # Changelog
 
+## 0.2.0 — 2026-12-21
+
+First npm release. Breaking throughout; nothing outside waitless consumed 0.1.
+
+### Breaking
+
+- **Distributed through npm** with exact versions. `dist/` is no longer in git;
+  CI builds and publishes each `v*` tag. `COCUYWIND_VERSION` is the package
+  version (no date or hash), so builds are deterministic.
+- **`label` is gone** from `Theme`, `StoredTheme`, `createTheme`, `StealMeta`.
+  Names live only in the i18n JSON: `themeLabel(name, locale)` /
+  `THEME_LABELS`. `themeLabelsEn/Es/Pt` exports are replaced by `THEME_LABELS`.
+- **`validateStoredTheme` is strict**: every token a parseable colour, no
+  unknown keys, fonts/radius/pattern/backgroundImage in safe shapes. Stored
+  themes are interpolated into `<style>` on public pages; a value like
+  `red}</style><script>` used to pass straight through.
+- **`storedThemeToCSS` returns `''` for an invalid theme** and no longer emits
+  `@theme inline` (build-time CSS, inert at runtime) — use
+  `TAILWIND_THEME_BRIDGE` in your compiled stylesheet. It also emits the radius
+  scale. `generateCSS(theme)` is `storedThemeToCSS(serializeTheme(theme))`.
+- **`ensureThemeContrast` returns `{ theme, adjusted }`** and also lifts the
+  main button (`primary`) to 3:1 against the background (opt out:
+  `{ button: false }`). `ContrastFloorOptions` → `ContrastOptions`.
+- `@radix-ui/react-select` is an optional peer dependency (only
+  `cocuywind/react` needs it).
+- Removed 8 community themes whose colours were not valid CSS.
+
+### Added
+
+- `themeCssVars(stored, mode, { pattern })` — the single theme → CSS-vars map.
+  `storedThemeToCSS` is built from it; live previews apply it inline.
+- `parseStoredTheme(json)` — parse + validate, `null` on failure.
+- `contrastReport(theme)` and `THEME_CONTRAST` (generated per-theme AA data,
+  `pnpm contrast:snapshot`).
+- Recommended themes declare body font, heading font and radius.
+- Hex parser accepts `#rgba`.
+
+### Changed
+
+- `createTheme` steps the light-mode primary down the shade ladder until the
+  button reaches 3:1 on the background (fixes `tw-yellow`, `tw-lime`).
+- `sync-tweakcn.mjs` writes new theme names to the i18n JSON.
+
 ## Unreleased — accessibility + appearance audit (2026-07)
 
 ### For waitless-admin (action requested)

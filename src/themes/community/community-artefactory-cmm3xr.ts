@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityArtefactoryCmm3xrTheme = defineTheme({
   name: 'community-artefactory-cmm3xr',
-  label: 'Artefactory',
   _sourceName: 'Artefactory',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityEmeraldCmli3uTheme = defineTheme({
   name: 'community-emerald-cmli3u',
-  label: 'Emerald',
   _sourceName: 'Emerald',
   category: 'Community',
   light: {

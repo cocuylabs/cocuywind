@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const kodamaGroveTheme = defineTheme({
   name: 'kodama-grove',
-  label: 'Kodama Grove',
   light: {
     background:          raw('oklch(0.975 0.012 130)'),
     foreground:          raw('oklch(0.22 0.04 145)'),

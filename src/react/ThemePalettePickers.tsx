@@ -1,6 +1,7 @@
 import React from 'react'
 import type { Theme, TailwindColor } from '../types.js'
 import { resolveColor } from '../colors.js'
+import { themeLabel } from '../labels.js'
 import { Button } from './ui/button.js'
 import { cn } from './ui/utils.js'
 import { TAILWIND_COLORS, NEUTRAL_COLORS } from './theme-picker-constants.js'
@@ -11,11 +12,10 @@ function getSwatchColors(theme: Theme, mode: 'light' | 'dark' = 'light'): [strin
   return [resolveColor(t.background), resolveColor(t.primary), resolveColor(t.secondary)]
 }
 
-function ThemeSwatch({ theme, selected, onClick, previewMode = 'light', labelOverride }: {
-  theme: Theme; selected: boolean; onClick: () => void; previewMode?: 'light' | 'dark'; labelOverride?: string
+function ThemeSwatch({ theme, selected, onClick, previewMode = 'light', label }: {
+  theme: Theme; selected: boolean; onClick: () => void; previewMode?: 'light' | 'dark'; label: string
 }) {
   const [bg, pri, sec] = getSwatchColors(theme, previewMode)
-  const label = labelOverride ?? theme.label
   return (
     <button
       onClick={onClick}
@@ -69,7 +69,7 @@ export function ThemePalettePicker({
             theme={t}
             selected={t.name === value}
             onClick={() => onChange(t.name)}
-            labelOverride={labels?.[lang]?.[t.name]}
+            label={labels?.[lang]?.[t.name] ?? themeLabel(t.name, lang)}
             previewMode={previewMode}
           />
         ))}

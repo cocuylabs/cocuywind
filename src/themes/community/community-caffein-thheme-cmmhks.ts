@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityCaffeinThhemeCmmhksTheme = defineTheme({
   name: 'community-caffein-thheme-cmmhks',
-  label: 'Caffein Theme',
   _sourceName: 'caffein-thheme',
   category: 'Community',
   light: {

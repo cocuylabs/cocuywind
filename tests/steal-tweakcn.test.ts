@@ -68,16 +68,15 @@ const CATPPUCCIN_ITEM: TweakCNThemeItem = {
 // ─── themeFromTweakCNItem ─────────────────────────────────────────────────────
 
 describe('themeFromTweakCNItem', () => {
-  it('returns a StoredTheme with correct name and label', () => {
+  it('returns a StoredTheme with its name and source title', () => {
     const stored = themeFromTweakCNItem(CATPPUCCIN_ITEM)
     expect(stored.name).toBe('catppuccin')
-    expect(stored.label).toBe('Catppuccin')
+    expect(stored._sourceName).toBe('Catppuccin')
   })
 
-  it('respects meta name/label override', () => {
-    const stored = themeFromTweakCNItem(CATPPUCCIN_ITEM, { name: 'brand', label: 'Brand' })
+  it('respects a meta name override', () => {
+    const stored = themeFromTweakCNItem(CATPPUCCIN_ITEM, { name: 'brand' })
     expect(stored.name).toBe('brand')
-    expect(stored.label).toBe('Brand')
   })
 
   it('extracts all 19 core light tokens', () => {

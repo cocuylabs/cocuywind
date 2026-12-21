@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityDesignbyteCmlpf5Theme = defineTheme({
   name: 'community-designbyte-cmlpf5',
-  label: 'Designbyte',
   _sourceName: 'designbyte',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityRemedySControlCmmszcTheme = defineTheme({
   name: 'community-remedy-s-control-cmmszc',
-  label: 'Remedys Control',
   _sourceName: 'Remedy\'s Control',
   category: 'Community',
   light: {

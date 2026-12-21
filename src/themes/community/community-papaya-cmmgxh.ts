@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityPapayaCmmgxhTheme = defineTheme({
   name: 'community-papaya-cmmgxh',
-  label: 'Papaya',
   _sourceName: 'Papaya',
   category: 'Community',
   light: {

@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const perpetuityTheme = defineTheme({
   name: 'perpetuity',
-  label: 'Perpetuity',
   light: {
     background:          raw('oklch(0.97 0.004 106)'),
     foreground:          raw('oklch(0.185 0.008 106)'),

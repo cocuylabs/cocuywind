@@ -40,6 +40,14 @@ describe('recommended themes', () => {
     expect(new Set(recommendedThemes.map(t => t.name)).size).toBe(8)
   })
 
+  it('are complete looks: body font, heading font and radius', () => {
+    for (const theme of recommendedThemes) {
+      expect(theme.fonts?.body, theme.name).toBeTruthy()
+      expect(theme.fonts?.heading, theme.name).toBeTruthy()
+      expect(theme.radius, theme.name).toBeTruthy()
+    }
+  })
+
   it('pass AA text and button contrast in light and dark', () => {
     expect(failures()).toEqual([])
   })

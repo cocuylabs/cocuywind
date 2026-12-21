@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityOrioDesignSystemCmm1riTheme = defineTheme({
   name: 'community-orio-design-system-cmm1ri',
-  label: 'Orio Design System',
   _sourceName: 'Orio Design System',
   category: 'Community',
   light: {

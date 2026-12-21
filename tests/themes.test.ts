@@ -20,10 +20,9 @@ describe('theme catalog', () => {
     expect(themes).toHaveLength(75)
   })
 
-  it('all themes have name, label, light, dark', () => {
+  it('all themes have name, light, dark', () => {
     for (const theme of themes) {
       expect(theme.name, `${theme.name} missing name`).toBeTruthy()
-      expect(theme.label, `${theme.name} missing label`).toBeTruthy()
       expect(theme.light, `${theme.name} missing light`).toBeDefined()
       expect(theme.dark, `${theme.name} missing dark`).toBeDefined()
     }

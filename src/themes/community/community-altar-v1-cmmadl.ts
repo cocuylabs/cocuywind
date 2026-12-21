@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const communityAltarV1CmmadlTheme = defineTheme({
   name: 'community-altar-v1-cmmadl',
-  label: 'ALTAR V1',
   _sourceName: 'ALTAR V1',
   category: 'Community',
   light: {

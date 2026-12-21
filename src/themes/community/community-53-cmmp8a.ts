@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const community53Cmmp8aTheme = defineTheme({
   name: 'community-53-cmmp8a',
-  label: 'Copper Canyon',
   _sourceName: '53',
   category: 'Community',
   light: {

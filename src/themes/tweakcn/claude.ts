@@ -6,7 +6,6 @@ import { raw } from '../../types.js'
 
 export const claudeTheme = defineTheme({
   name: 'claude',
-  label: 'Claude',
   light: {
     background:          raw('oklch(0.9765 0.0126 73.35)'),
     foreground:          raw('oklch(0.2588 0.0533 46.98)'),
