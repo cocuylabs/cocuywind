@@ -37,10 +37,11 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "prepublishOnly": "pnpm typecheck && pnpm test && pnpm build",
+    "prepublishOnly": "pnpm typecheck && pnpm test",
     "release": "echo \"Release: pnpm version <patch|minor|major> && git push --follow-tags \u2014 CI publishes the tag to npm.\"",
     "contrast:snapshot": "UPDATE_CONTRAST=1 vitest run tests/contrast-snapshot.test.ts",
-    "prepare": "husky"
+    "prepare": "husky",
+    "prepack": "pnpm build"
   },
   "publishConfig": {
     "access": "public",
