@@ -100,7 +100,7 @@ export { default as themeCategoryLabelsEs } from './i18n/theme-category-labels.e
 export { default as themeCategoryLabelsPt } from './i18n/theme-category-labels.pt.json'
 
 // ─── Themes ───────────────────────────────────────────────────────────────────
-export { themes, builtinThemes, tweakcnThemes, communityThemes, tailwindBasicThemes, claudeThemes } from './themes/index.js'
+export { themes, builtinThemes, tweakcnThemes, communityThemes, tailwindBasicThemes, claudeThemes, recommendedThemes, recommendedThemeSources } from './themes/index.js'
 
 // Built-in themes
 export {

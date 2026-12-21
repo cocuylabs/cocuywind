@@ -1,6 +1,7 @@
 export * from './builtin/index.js'
 export * from './tweakcn/index.js'
 export * from './community/index.js'
+export { recommendedThemes, recommendedThemeSources } from './recommended.js'
 
 import { builtinThemes, claudeThemes } from './builtin/index.js'
 import { tweakcnThemes } from './tweakcn/index.js'

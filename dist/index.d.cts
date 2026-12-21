@@ -669,49 +669,61 @@ interface PatternCssVarsOptions {
 declare function patternToCssVars(pattern: ThemePattern | undefined, options?: PatternCssVarsOptions): PatternCssVars;
 
 var amber$2 = "Warm Amber";
+var bistro$2 = "Bistro";
 var bubblegum$2 = "Bubblegum";
+var cafe$2 = "Café";
 var caffeine$2 = "Caffeine";
 var candy$2 = "Candy";
 var candyland$2 = "Candyland";
-var catppuccin$2 = "Catppuccin";
-var claude$5 = "Claude";
+var carnival$2 = "Carnival";
+var catppuccin$2 = "Night Pastel";
+var clasico$2 = "Classic";
+var claude$5 = "Clay";
 var claymorphism$2 = "Claymorphism";
 var cyberpunk$2 = "Cyberpunk";
+var dusk$2 = "Dusk";
 var forest$2 = "Forest Green";
+var glacier$2 = "Glacier";
 var graphite$2 = "Graphite";
+var harvest$2 = "Harvest";
+var huerta$2 = "Garden";
 var indigo$2 = "Deep Indigo";
+var lagoon$2 = "Lagoon";
+var marisqueria$2 = "Seafood";
+var matcha$2 = "Matcha";
 var midnight$2 = "Midnight";
 var nature$2 = "Nature";
 var notebook$2 = "Notebook";
-var ocean$2 = "Ocean Blue";
-var perpetuity$2 = "Perpetuity";
-var rose$2 = "Rose Pink";
-var sunset$2 = "Sunset Orange";
-var supabase$2 = "Supabase";
-var tangerine$2 = "Tangerine";
-var teal$2 = "Teal";
-var twitter$2 = "Twitter / X";
-var carnival$2 = "Carnival";
-var dusk$2 = "Dusk";
-var glacier$2 = "Glacier";
-var harvest$2 = "Harvest";
-var lagoon$2 = "Lagoon";
-var matcha$2 = "Matcha";
 var obsidian$2 = "Obsidian";
+var ocean$2 = "Ocean Blue";
+var parrilla$2 = "Grill";
+var perpetuity$2 = "Perpetuity";
 var redwood$2 = "Redwood";
+var rose$2 = "Rose Pink";
 var sakura$2 = "Sakura";
+var sunset$2 = "Sunset Orange";
+var supabase$2 = "Dark Mint";
+var tangerine$2 = "Tangerine";
+var taqueria$2 = "Taqueria";
+var teal$2 = "Teal";
 var terracotta$2 = "Terracotta";
 var tomato$2 = "Tomato";
+var trattoria$2 = "Trattoria";
+var twitter$2 = "Celeste";
 var themeLabels_en = {
 	amber: amber$2,
 	"amber-minimal": "Amber Minimal",
 	"amethyst-haze": "Amethyst Haze",
+	bistro: bistro$2,
 	"bold-tech": "Bold Tech",
 	bubblegum: bubblegum$2,
+	cafe: cafe$2,
 	caffeine: caffeine$2,
 	candy: candy$2,
 	candyland: candyland$2,
+	carnival: carnival$2,
 	catppuccin: catppuccin$2,
+	clasico: clasico$2,
 	claude: claude$5,
 	claymorphism: claymorphism$2,
 	"clean-slate": "Clean Slate",
@@ -721,39 +733,40 @@ var themeLabels_en = {
 	"community-53-cmmp8a": "Copper Canyon",
 	"community-a-cmmm59": "Lumen Orbit",
 	"community-agora-events-cmlpmf": "Agora Events",
-	"community-aldo-rebelo-admin-cmlwgg": "Aldo Rebelo Admin",
+	"community-aldo-rebelo-admin-cmlwgg": "Sober Panel",
 	"community-alpine-cmlecl": "Alpine",
 	"community-altar-v1-cmmadl": "Altar",
 	"community-altar-v1-invert-cmmaeo": "Altar Invert",
 	"community-amber-mono-2-0-cmlpw7": "Amber Mono",
 	"community-apex-cmlf55": "Apex",
 	"community-artefactory-cmm3xr": "Artefactory",
-	"community-aryze-colors-2026-v2-cmmkfw": "Aryze Colors",
+	"community-aryze-colors-2026-v2-cmmkfw": "Vivid Contrast",
 	"community-astrovista-cmlk70": "Astrovista",
-	"community-autoblog-cmlpf8": "Autoblog",
-	"community-bain-design-system-cmm5y6": "Bain Design System",
+	"community-autoblog-cmlpf8": "Editorial",
+	"community-bain-design-system-cmm5y6": "Corporate",
 	"community-beso-colors-cmltho": "Beso Colors",
-	"community-best-deisgne-ui-ux-shadcn-cmmsal": "Shadcn UI UX",
-	"community-better-light-theme-supabase-cmmdxi": "Better Light Supabase",
+	"community-best-deisgne-ui-ux-shadcn-cmmsal": "Modern Neutral",
+	"community-better-light-theme-supabase-cmmdxi": "Light Mint",
 	"community-black-and-pink-cmliek": "Black And Pink",
 	"community-black-cmmls5": "Black",
-	"community-blue-cmmgxu": "Blue",
+	"community-blue-cmmgxu": "Deep Blue",
 	"community-blue-orange-cmm5x6": "Blue Orange",
 	"community-blue-yellow-warn-ugly-af-in-light-mode-cmljx1": "Blue Yellow Contrast",
-	"community-bold-wikipedia-cmlmpb": "Bold Wikipedia",
+	"community-bold-wikipedia-cmlmpb": "Encyclopedia",
 	"community-brownie-cmlr31": "Brownie",
 	"community-brownies-cmlkz0": "Brownies",
 	"community-burgundy-cmle93": "Burgundy",
 	"community-caffein-thheme-cmmhks": "Caffeine Theme",
 	"community-carbon-ember-cmlf2h": "Carbon Ember",
 	"community-caser-cmm6p0": "Caser",
-	"community-catppuccin-mocha-cmm3nh": "Catppuccin Mocha",
+	"community-catppuccin-mocha-cmm3nh": "Pastel Mocha",
 	"community-celestial-cmm720": "Celestial",
 	"community-chalk": "Chalk",
-	"community-claude-blu-2-cmmead": "Claude Blue",
-	"community-claude-cmlm0b": "Claude",
-	"community-claude-cmlr30": "Claude Plus",
-	"community-claude-renk-paleti-v1-0-cmm9i1": "Claude Palette",
+	"community-chalk-cmmjgo": "Light Chalk",
+	"community-claude-blu-2-cmmead": "Blue Clay",
+	"community-claude-cmlm0b": "Soft Clay",
+	"community-claude-cmlr30": "Deep Clay",
+	"community-claude-renk-paleti-v1-0-cmm9i1": "Clay Palette",
 	"community-clinids-29-01-cmll4q": "Clinids",
 	"community-course-app-cmmnnr": "Course App",
 	"community-cwh-learning-cmlpfa": "Cwh Learning",
@@ -767,7 +780,7 @@ var themeLabels_en = {
 	"community-diby-orange-cmlhrv": "Diby Orange",
 	"community-domia-cmlz4g": "Domia",
 	"community-efferd-cmmi9l": "Efferd",
-	"community-emerald-cmli3u": "Emerald",
+	"community-emerald-cmli3u": "Deep Emerald",
 	"community-enterprise-mod-2-cmlva5": "Enterprise Mod",
 	"community-eslinks-cmmaoe": "Eslinks",
 	"community-essw-cmmphm": "Essw",
@@ -844,14 +857,14 @@ var themeLabels_en = {
 	"community-rose-pine-cmlwpk": "Rose Pine",
 	"community-s3karo-cmlpf0": "S3karo",
 	"community-sage-green-cmlf70": "Sage Green",
-	"community-sakura-cmmghp": "Sakura",
+	"community-sakura-cmmghp": "Cherry Blossom",
 	"community-sandstone-cmmi1p": "Sandstone",
 	"community-service-hub-theme-cmmmrn": "Service Hub Theme",
 	"community-sesi-theme-2-cmmmkb": "Sesi Theme",
 	"community-shopify-red-cmmaba": "Shopify Red",
-	"community-sky-cmmjha": "Sky",
+	"community-sky-cmmjha": "Open Sky",
 	"community-something-cmmmy7": "Something",
-	"community-spacelinear-cmm4ya": "Space Linear",
+	"community-spacelinear-cmm4ya": "Orbit",
 	"community-stella-cmm2mf": "Stella",
 	"community-student-spacelab-network-1-cmmkfn": "Spacelab Network",
 	"community-styrene-cmlybu": "Styrene",
@@ -861,14 +874,14 @@ var themeLabels_en = {
 	"community-t2-cmm85y": "Sage Drift",
 	"community-teal-hue-cmm599": "Teal Hue",
 	"community-terminal-cmll24": "Terminal",
-	"community-terminal-cmlmsn": "Terminal",
+	"community-terminal-cmlmsn": "Console",
 	"community-terminal-dark-russian-cmmljk": "Terminal Dark Russian",
 	"community-terminal-muted-cmlvaz": "Terminal Muted",
 	"community-tersk-cmmlwi": "Tersk",
 	"community-test-cmlpfc": "Test",
 	"community-theme-cmlpl5-cmlpl5": "Private Theme",
 	"community-tiesen-cmliib": "Tiesen",
-	"community-twitter-cmlznl": "Twitter",
+	"community-twitter-cmlznl": "Bluebird",
 	"community-uv-day-cmmfg9": "UV Day",
 	"community-v2-cmlofg": "Ivory Studio",
 	"community-vermillion-cmmtjp": "Vermillion",
@@ -883,12 +896,19 @@ var themeLabels_en = {
 	"cosmic-night": "Cosmic Night",
 	cyberpunk: cyberpunk$2,
 	"default": "Default",
-	"doom-64": "Doom 64",
+	"doom-64": "Inferno",
+	dusk: dusk$2,
 	"elegant-luxury": "Elegant Luxury",
 	forest: forest$2,
+	glacier: glacier$2,
 	graphite: graphite$2,
+	harvest: harvest$2,
+	huerta: huerta$2,
 	indigo: indigo$2,
-	"kodama-grove": "Kodama Grove",
+	"kodama-grove": "Grove",
+	lagoon: lagoon$2,
+	marisqueria: marisqueria$2,
+	matcha: matcha$2,
 	midnight: midnight$2,
 	"midnight-bloom": "Midnight Bloom",
 	"mocha-mousse": "Mocha Mousse",
@@ -897,99 +917,107 @@ var themeLabels_en = {
 	"neo-brutalism": "Neo Brutalism",
 	"northern-lights": "Northern Lights",
 	notebook: notebook$2,
+	obsidian: obsidian$2,
 	ocean: ocean$2,
 	"ocean-breeze": "Ocean Breeze",
+	parrilla: parrilla$2,
 	"pastel-dreams": "Pastel Dreams",
 	perpetuity: perpetuity$2,
 	"quantum-rose": "Quantum Rose",
+	redwood: redwood$2,
 	"retro-arcade": "Retro Arcade",
 	rose: rose$2,
+	sakura: sakura$2,
 	"solar-dusk": "Solar Dusk",
 	"starry-night": "Starry Night",
 	sunset: sunset$2,
 	"sunset-horizon": "Sunset Horizon",
 	supabase: supabase$2,
-	"t3-chat": "T3 Chat",
+	"t3-chat": "Mauve",
 	tangerine: tangerine$2,
+	taqueria: taqueria$2,
 	teal: teal$2,
-	twitter: twitter$2,
-	"vintage-paper": "Vintage Paper",
-	"violet-bloom": "Violet Bloom",
-	carnival: carnival$2,
-	"community-chalk-cmmjgo": "Chalk",
-	dusk: dusk$2,
-	glacier: glacier$2,
-	harvest: harvest$2,
-	lagoon: lagoon$2,
-	matcha: matcha$2,
-	obsidian: obsidian$2,
-	redwood: redwood$2,
-	sakura: sakura$2,
 	terracotta: terracotta$2,
 	tomato: tomato$2,
-	"tw-red": "Red",
-	"tw-orange": "Orange",
+	trattoria: trattoria$2,
 	"tw-amber": "Amber",
-	"tw-yellow": "Yellow",
-	"tw-lime": "Lime",
-	"tw-green": "Green",
-	"tw-emerald": "Emerald",
-	"tw-teal": "Teal",
-	"tw-cyan": "Cyan",
-	"tw-sky": "Sky",
 	"tw-blue": "Blue",
-	"tw-indigo": "Indigo",
-	"tw-violet": "Violet",
-	"tw-purple": "Purple",
+	"tw-cyan": "Cyan",
+	"tw-emerald": "Emerald",
 	"tw-fuchsia": "Fuchsia",
+	"tw-green": "Green",
+	"tw-indigo": "Indigo",
+	"tw-lime": "Lime",
+	"tw-orange": "Orange",
 	"tw-pink": "Pink",
-	"tw-rose": "Rose"
+	"tw-purple": "Purple",
+	"tw-red": "Red",
+	"tw-rose": "Deep Rose",
+	"tw-sky": "Sky",
+	"tw-teal": "Turquoise",
+	"tw-violet": "Violet",
+	"tw-yellow": "Yellow",
+	twitter: twitter$2,
+	"vintage-paper": "Vintage Paper",
+	"violet-bloom": "Violet Bloom"
 };
 
 var amber$1 = "Ámbar Cálido";
+var bistro$1 = "Bistró";
 var bubblegum$1 = "Chicle";
+var cafe$1 = "Café";
 var caffeine$1 = "Cafeína";
 var candy$1 = "Caramelo";
 var candyland$1 = "Mundo de Dulces";
-var catppuccin$1 = "Catppuccin";
-var claude$4 = "Claude";
+var carnival$1 = "Carnaval";
+var catppuccin$1 = "Pastel nocturno";
+var clasico$1 = "Clásico";
+var claude$4 = "Arcilla";
 var claymorphism$1 = "Claymorphism";
 var cyberpunk$1 = "Cyberpunk";
+var dusk$1 = "Crepúsculo";
 var forest$1 = "Verde Bosque";
+var glacier$1 = "Glaciar";
 var graphite$1 = "Grafito";
+var harvest$1 = "Cosecha";
+var huerta$1 = "Huerta";
 var indigo$1 = "Índigo Profundo";
+var lagoon$1 = "Laguna";
+var marisqueria$1 = "Marisquería";
+var matcha$1 = "Matcha";
 var midnight$1 = "Medianoche";
 var nature$1 = "Naturaleza";
 var notebook$1 = "Libreta";
-var ocean$1 = "Azul Océano";
-var perpetuity$1 = "Perpetuidad";
-var rose$1 = "Rosa";
-var sunset$1 = "Naranja Atardecer";
-var supabase$1 = "Supabase";
-var tangerine$1 = "Mandarina";
-var teal$1 = "Verde Azulado";
-var twitter$1 = "Twitter / X";
-var carnival$1 = "Carnaval";
-var dusk$1 = "Crepúsculo";
-var glacier$1 = "Glaciar";
-var harvest$1 = "Cosecha";
-var lagoon$1 = "Laguna";
-var matcha$1 = "Matcha";
 var obsidian$1 = "Obsidiana";
+var ocean$1 = "Azul Océano";
+var parrilla$1 = "Parrilla";
+var perpetuity$1 = "Perpetuidad";
 var redwood$1 = "Secuoya";
+var rose$1 = "Rosa";
 var sakura$1 = "Sakura";
+var sunset$1 = "Naranja Atardecer";
+var supabase$1 = "Menta oscura";
+var tangerine$1 = "Mandarina";
+var taqueria$1 = "Taquería";
+var teal$1 = "Verde Azulado";
 var terracotta$1 = "Terracota";
 var tomato$1 = "Tomate";
+var trattoria$1 = "Trattoria";
+var twitter$1 = "Celeste";
 var themeLabels_es = {
 	amber: amber$1,
 	"amber-minimal": "Ámbar Minimalista",
 	"amethyst-haze": "Bruma de Amatista",
+	bistro: bistro$1,
 	"bold-tech": "Tecnología Audaz",
 	bubblegum: bubblegum$1,
+	cafe: cafe$1,
 	caffeine: caffeine$1,
 	candy: candy$1,
 	candyland: candyland$1,
+	carnival: carnival$1,
 	catppuccin: catppuccin$1,
+	clasico: clasico$1,
 	claude: claude$4,
 	claymorphism: claymorphism$1,
 	"clean-slate": "Página en Blanco",
@@ -999,39 +1027,40 @@ var themeLabels_es = {
 	"community-53-cmmp8a": "Cañón de Cobre",
 	"community-a-cmmm59": "Órbita de Luz",
 	"community-agora-events-cmlpmf": "Eventos Ágora",
-	"community-aldo-rebelo-admin-cmlwgg": "Aldo Rebelo Admin",
+	"community-aldo-rebelo-admin-cmlwgg": "Panel sobrio",
 	"community-alpine-cmlecl": "Alpino",
 	"community-altar-v1-cmmadl": "ALTAR",
 	"community-altar-v1-invert-cmmaeo": "ALTAR Invertido",
 	"community-amber-mono-2-0-cmlpw7": "Ámbar Mono",
 	"community-apex-cmlf55": "APEX",
 	"community-artefactory-cmm3xr": "Artefactory",
-	"community-aryze-colors-2026-v2-cmmkfw": "Colores Aryze",
+	"community-aryze-colors-2026-v2-cmmkfw": "Contraste vivo",
 	"community-astrovista-cmlk70": "Astrovista",
-	"community-autoblog-cmlpf8": "Autoblog",
-	"community-bain-design-system-cmm5y6": "Sistema de Diseño Bain",
+	"community-autoblog-cmlpf8": "Editorial",
+	"community-bain-design-system-cmm5y6": "Corporativo",
 	"community-beso-colors-cmltho": "Colores Beso",
-	"community-best-deisgne-ui-ux-shadcn-cmmsal": "Shadcn UI UX",
-	"community-better-light-theme-supabase-cmmdxi": "Supabase Light Mejorado",
+	"community-best-deisgne-ui-ux-shadcn-cmmsal": "Neutro moderno",
+	"community-better-light-theme-supabase-cmmdxi": "Menta clara",
 	"community-black-and-pink-cmliek": "Negro y Rosa",
 	"community-black-cmmls5": "Negro",
-	"community-blue-cmmgxu": "Azul",
+	"community-blue-cmmgxu": "Azul profundo",
 	"community-blue-orange-cmm5x6": "Azul y Naranja",
 	"community-blue-yellow-warn-ugly-af-in-light-mode-cmljx1": "Contraste Azul y Amarillo",
-	"community-bold-wikipedia-cmlmpb": "Wikipedia Bold",
+	"community-bold-wikipedia-cmlmpb": "Enciclopedia",
 	"community-brownie-cmlr31": "Brownie",
 	"community-brownies-cmlkz0": "Brownies",
 	"community-burgundy-cmle93": "Borgoña",
 	"community-caffein-thheme-cmmhks": "Tema Cafeína",
 	"community-carbon-ember-cmlf2h": "Brasa de Carbón",
 	"community-caser-cmm6p0": "Caser",
-	"community-catppuccin-mocha-cmm3nh": "Catppuccin Mocha",
+	"community-catppuccin-mocha-cmm3nh": "Moca pastel",
 	"community-celestial-cmm720": "Celestial",
 	"community-chalk": "Tiza",
-	"community-claude-blu-2-cmmead": "Claude Blue",
-	"community-claude-cmlm0b": "Claude",
-	"community-claude-cmlr30": "Claude Plus",
-	"community-claude-renk-paleti-v1-0-cmm9i1": "Paleta Claude",
+	"community-chalk-cmmjgo": "Tiza clara",
+	"community-claude-blu-2-cmmead": "Arcilla azul",
+	"community-claude-cmlm0b": "Arcilla suave",
+	"community-claude-cmlr30": "Arcilla intensa",
+	"community-claude-renk-paleti-v1-0-cmm9i1": "Paleta de arcilla",
 	"community-clinids-29-01-cmll4q": "Clinids",
 	"community-course-app-cmmnnr": "App de Cursos",
 	"community-cwh-learning-cmlpfa": "Cwh Learning",
@@ -1045,7 +1074,7 @@ var themeLabels_es = {
 	"community-diby-orange-cmlhrv": "Diby Naranja",
 	"community-domia-cmlz4g": "DOMIA",
 	"community-efferd-cmmi9l": "Efferd",
-	"community-emerald-cmli3u": "Esmeralda",
+	"community-emerald-cmli3u": "Esmeralda intensa",
 	"community-enterprise-mod-2-cmlva5": "Enterprise Mod",
 	"community-eslinks-cmmaoe": "Eslinks",
 	"community-essw-cmmphm": "Essw",
@@ -1122,14 +1151,14 @@ var themeLabels_es = {
 	"community-rose-pine-cmlwpk": "Rose Pine",
 	"community-s3karo-cmlpf0": "S3karo",
 	"community-sage-green-cmlf70": "Verde Salvia",
-	"community-sakura-cmmghp": "Sakura",
+	"community-sakura-cmmghp": "Flor de cerezo",
 	"community-sandstone-cmmi1p": "Arenisca",
 	"community-service-hub-theme-cmmmrn": "Centro de Servicio",
 	"community-sesi-theme-2-cmmmkb": "Tema SESI",
 	"community-shopify-red-cmmaba": "Shopify Rojo",
 	"community-sky-cmmjha": "Cielo",
 	"community-something-cmmmy7": "Algo",
-	"community-spacelinear-cmm4ya": "Espacio Lineal",
+	"community-spacelinear-cmm4ya": "Órbita",
 	"community-stella-cmm2mf": "Stella",
 	"community-student-spacelab-network-1-cmmkfn": "Red Spacelab",
 	"community-styrene-cmlybu": "Estireno",
@@ -1139,14 +1168,14 @@ var themeLabels_es = {
 	"community-t2-cmm85y": "Deriva de Salvia",
 	"community-teal-hue-cmm599": "Tono Verde Azulado",
 	"community-terminal-cmll24": "Terminal",
-	"community-terminal-cmlmsn": "Terminal",
+	"community-terminal-cmlmsn": "Consola",
 	"community-terminal-dark-russian-cmmljk": "Terminal Ruso Oscuro",
 	"community-terminal-muted-cmlvaz": "Terminal Atenuado",
 	"community-tersk-cmmlwi": "Tersk",
 	"community-test-cmlpfc": "Prueba",
 	"community-theme-cmlpl5-cmlpl5": "Tema Personal",
 	"community-tiesen-cmliib": "Tiesen",
-	"community-twitter-cmlznl": "Twitter",
+	"community-twitter-cmlznl": "Pájaro azul",
 	"community-uv-day-cmmfg9": "Día UV",
 	"community-v2-cmlofg": "Estudio Marfil",
 	"community-vermillion-cmmtjp": "Bermellón",
@@ -1161,12 +1190,19 @@ var themeLabels_es = {
 	"cosmic-night": "Noche Cósmica",
 	cyberpunk: cyberpunk$1,
 	"default": "Predeterminado",
-	"doom-64": "Doom 64",
+	"doom-64": "Infierno",
+	dusk: dusk$1,
 	"elegant-luxury": "Lujo Elegante",
 	forest: forest$1,
+	glacier: glacier$1,
 	graphite: graphite$1,
+	harvest: harvest$1,
+	huerta: huerta$1,
 	indigo: indigo$1,
-	"kodama-grove": "Bosque Kodama",
+	"kodama-grove": "Arboleda",
+	lagoon: lagoon$1,
+	marisqueria: marisqueria$1,
+	matcha: matcha$1,
 	midnight: midnight$1,
 	"midnight-bloom": "Flor de Medianoche",
 	"mocha-mousse": "Mousse de Moka",
@@ -1175,99 +1211,107 @@ var themeLabels_es = {
 	"neo-brutalism": "Neobrutalismo",
 	"northern-lights": "Aurora Boreal",
 	notebook: notebook$1,
+	obsidian: obsidian$1,
 	ocean: ocean$1,
 	"ocean-breeze": "Brisa Marina",
+	parrilla: parrilla$1,
 	"pastel-dreams": "Sueños Pastel",
 	perpetuity: perpetuity$1,
 	"quantum-rose": "Rosa Cuántico",
+	redwood: redwood$1,
 	"retro-arcade": "Arcade Retro",
 	rose: rose$1,
+	sakura: sakura$1,
 	"solar-dusk": "Ocaso Solar",
 	"starry-night": "Noche Estrellada",
 	sunset: sunset$1,
 	"sunset-horizon": "Horizonte al Atardecer",
 	supabase: supabase$1,
-	"t3-chat": "T3 Chat",
+	"t3-chat": "Malva",
 	tangerine: tangerine$1,
+	taqueria: taqueria$1,
 	teal: teal$1,
-	twitter: twitter$1,
-	"vintage-paper": "Papel Vintage",
-	"violet-bloom": "Flor Violeta",
-	carnival: carnival$1,
-	"community-chalk-cmmjgo": "Tiza",
-	dusk: dusk$1,
-	glacier: glacier$1,
-	harvest: harvest$1,
-	lagoon: lagoon$1,
-	matcha: matcha$1,
-	obsidian: obsidian$1,
-	redwood: redwood$1,
-	sakura: sakura$1,
 	terracotta: terracotta$1,
 	tomato: tomato$1,
-	"tw-red": "Rojo",
-	"tw-orange": "Naranja",
+	trattoria: trattoria$1,
 	"tw-amber": "Ámbar",
-	"tw-yellow": "Amarillo",
-	"tw-lime": "Lima",
-	"tw-green": "Verde",
-	"tw-emerald": "Esmeralda",
-	"tw-teal": "Verde Azulado",
-	"tw-cyan": "Cian",
-	"tw-sky": "Azul Cielo",
 	"tw-blue": "Azul",
-	"tw-indigo": "Índigo",
-	"tw-violet": "Violeta",
-	"tw-purple": "Púrpura",
+	"tw-cyan": "Cian",
+	"tw-emerald": "Esmeralda",
 	"tw-fuchsia": "Fucsia",
-	"tw-pink": "Rosa",
-	"tw-rose": "Rosa"
+	"tw-green": "Verde",
+	"tw-indigo": "Índigo",
+	"tw-lime": "Lima",
+	"tw-orange": "Naranja",
+	"tw-pink": "Rosado",
+	"tw-purple": "Púrpura",
+	"tw-red": "Rojo",
+	"tw-rose": "Rosa intenso",
+	"tw-sky": "Azul Cielo",
+	"tw-teal": "Turquesa",
+	"tw-violet": "Violeta",
+	"tw-yellow": "Amarillo",
+	twitter: twitter$1,
+	"vintage-paper": "Papel Vintage",
+	"violet-bloom": "Flor Violeta"
 };
 
 var amber = "Âmbar Quente";
+var bistro = "Bistrô";
 var bubblegum = "Chiclete";
+var cafe = "Café";
 var caffeine = "Cafeína";
 var candy = "Doce";
 var candyland = "Reino dos Doces";
-var catppuccin = "Catppuccin";
-var claude$3 = "Claude";
+var carnival = "Carnaval";
+var catppuccin = "Pastel noturno";
+var clasico = "Clássico";
+var claude$3 = "Argila";
 var claymorphism = "Claymorphism";
 var cyberpunk = "Cyberpunk";
+var dusk = "Crepúsculo";
 var forest = "Verde Floresta";
+var glacier = "Glaciar";
 var graphite = "Grafite";
+var harvest = "Colheita";
+var huerta = "Horta";
 var indigo = "Índigo Profundo";
+var lagoon = "Lagoa";
+var marisqueria = "Frutos do mar";
+var matcha = "Matcha";
 var midnight = "Meia-noite";
 var nature = "Natureza";
 var notebook = "Caderno";
-var ocean = "Azul Oceano";
-var perpetuity = "Perpetuidade";
-var rose = "Rosa";
-var sunset = "Laranja Pôr do Sol";
-var supabase = "Supabase";
-var tangerine = "Tangerina";
-var teal = "Ciano";
-var twitter = "Twitter / X";
-var carnival = "Carnaval";
-var dusk = "Crepúsculo";
-var glacier = "Glaciar";
-var harvest = "Colheita";
-var lagoon = "Lagoa";
-var matcha = "Matcha";
 var obsidian = "Obsidiana";
+var ocean = "Azul Oceano";
+var parrilla = "Churrasqueira";
+var perpetuity = "Perpetuidade";
 var redwood = "Sequoia";
+var rose = "Rosa";
 var sakura = "Sakura";
+var sunset = "Laranja Pôr do Sol";
+var supabase = "Menta escura";
+var tangerine = "Tangerina";
+var taqueria = "Taqueria";
+var teal = "Ciano";
 var terracotta = "Terracota";
 var tomato = "Tomate";
+var trattoria = "Trattoria";
+var twitter = "Celeste";
 var themeLabels_pt = {
 	amber: amber,
 	"amber-minimal": "Âmbar Minimalista",
 	"amethyst-haze": "Névoa de Ametista",
+	bistro: bistro,
 	"bold-tech": "Tecnologia Arrojada",
 	bubblegum: bubblegum,
+	cafe: cafe,
 	caffeine: caffeine,
 	candy: candy,
 	candyland: candyland,
+	carnival: carnival,
 	catppuccin: catppuccin,
+	clasico: clasico,
 	claude: claude$3,
 	claymorphism: claymorphism,
 	"clean-slate": "Página Limpa",
@@ -1277,39 +1321,40 @@ var themeLabels_pt = {
 	"community-53-cmmp8a": "Cânion de Cobre",
 	"community-a-cmmm59": "Órbita de Luz",
 	"community-agora-events-cmlpmf": "Eventos Ágora",
-	"community-aldo-rebelo-admin-cmlwgg": "Aldo Rebelo Admin",
+	"community-aldo-rebelo-admin-cmlwgg": "Painel sóbrio",
 	"community-alpine-cmlecl": "Alpino",
 	"community-altar-v1-cmmadl": "ALTAR",
 	"community-altar-v1-invert-cmmaeo": "ALTAR Invertido",
 	"community-amber-mono-2-0-cmlpw7": "Âmbar Mono",
 	"community-apex-cmlf55": "APEX",
 	"community-artefactory-cmm3xr": "Artefactory",
-	"community-aryze-colors-2026-v2-cmmkfw": "Cores Aryze",
+	"community-aryze-colors-2026-v2-cmmkfw": "Contraste vivo",
 	"community-astrovista-cmlk70": "Astrovista",
-	"community-autoblog-cmlpf8": "Autoblog",
-	"community-bain-design-system-cmm5y6": "Sistema de Design Bain",
+	"community-autoblog-cmlpf8": "Editorial",
+	"community-bain-design-system-cmm5y6": "Corporativo",
 	"community-beso-colors-cmltho": "Cores Beso",
-	"community-best-deisgne-ui-ux-shadcn-cmmsal": "Shadcn UI UX",
-	"community-better-light-theme-supabase-cmmdxi": "Supabase Light Melhorado",
+	"community-best-deisgne-ui-ux-shadcn-cmmsal": "Neutro moderno",
+	"community-better-light-theme-supabase-cmmdxi": "Menta clara",
 	"community-black-and-pink-cmliek": "Preto e Rosa",
 	"community-black-cmmls5": "Preto",
-	"community-blue-cmmgxu": "Azul",
+	"community-blue-cmmgxu": "Azul profundo",
 	"community-blue-orange-cmm5x6": "Azul e Laranja",
 	"community-blue-yellow-warn-ugly-af-in-light-mode-cmljx1": "Contraste Azul e Amarelo",
-	"community-bold-wikipedia-cmlmpb": "Wikipedia Bold",
+	"community-bold-wikipedia-cmlmpb": "Enciclopédia",
 	"community-brownie-cmlr31": "Brownie",
 	"community-brownies-cmlkz0": "Brownies",
 	"community-burgundy-cmle93": "Borgonha",
 	"community-caffein-thheme-cmmhks": "Tema Cafeína",
 	"community-carbon-ember-cmlf2h": "Brasa de Carvão",
 	"community-caser-cmm6p0": "Caser",
-	"community-catppuccin-mocha-cmm3nh": "Catppuccin Mocha",
+	"community-catppuccin-mocha-cmm3nh": "Moca pastel",
 	"community-celestial-cmm720": "Celestial",
 	"community-chalk": "Giz",
-	"community-claude-blu-2-cmmead": "Claude Blue",
-	"community-claude-cmlm0b": "Claude",
-	"community-claude-cmlr30": "Claude Plus",
-	"community-claude-renk-paleti-v1-0-cmm9i1": "Paleta Claude",
+	"community-chalk-cmmjgo": "Giz claro",
+	"community-claude-blu-2-cmmead": "Argila azul",
+	"community-claude-cmlm0b": "Argila suave",
+	"community-claude-cmlr30": "Argila intensa",
+	"community-claude-renk-paleti-v1-0-cmm9i1": "Paleta de argila",
 	"community-clinids-29-01-cmll4q": "Clinids",
 	"community-course-app-cmmnnr": "App de Cursos",
 	"community-cwh-learning-cmlpfa": "Cwh Learning",
@@ -1323,7 +1368,7 @@ var themeLabels_pt = {
 	"community-diby-orange-cmlhrv": "Diby Laranja",
 	"community-domia-cmlz4g": "DOMIA",
 	"community-efferd-cmmi9l": "Efferd",
-	"community-emerald-cmli3u": "Esmeralda",
+	"community-emerald-cmli3u": "Esmeralda intensa",
 	"community-enterprise-mod-2-cmlva5": "Enterprise Mod",
 	"community-eslinks-cmmaoe": "Eslinks",
 	"community-essw-cmmphm": "Essw",
@@ -1400,14 +1445,14 @@ var themeLabels_pt = {
 	"community-rose-pine-cmlwpk": "Rose Pine",
 	"community-s3karo-cmlpf0": "S3karo",
 	"community-sage-green-cmlf70": "Verde Sálvia",
-	"community-sakura-cmmghp": "Sakura",
+	"community-sakura-cmmghp": "Flor de cerejeira",
 	"community-sandstone-cmmi1p": "Arenito",
 	"community-service-hub-theme-cmmmrn": "Central de Serviço",
 	"community-sesi-theme-2-cmmmkb": "Tema SESI",
 	"community-shopify-red-cmmaba": "Shopify Vermelho",
 	"community-sky-cmmjha": "Céu",
 	"community-something-cmmmy7": "Algo",
-	"community-spacelinear-cmm4ya": "Espaço Linear",
+	"community-spacelinear-cmm4ya": "Órbita",
 	"community-stella-cmm2mf": "Stella",
 	"community-student-spacelab-network-1-cmmkfn": "Rede Spacelab",
 	"community-styrene-cmlybu": "Estireno",
@@ -1417,14 +1462,14 @@ var themeLabels_pt = {
 	"community-t2-cmm85y": "Deriva de Sálvia",
 	"community-teal-hue-cmm599": "Tom de Ciano",
 	"community-terminal-cmll24": "Terminal",
-	"community-terminal-cmlmsn": "Terminal",
+	"community-terminal-cmlmsn": "Console",
 	"community-terminal-dark-russian-cmmljk": "Terminal Russo Escuro",
 	"community-terminal-muted-cmlvaz": "Terminal Suave",
 	"community-tersk-cmmlwi": "Tersk",
 	"community-test-cmlpfc": "Teste",
 	"community-theme-cmlpl5-cmlpl5": "Tema Pessoal",
 	"community-tiesen-cmliib": "Tiesen",
-	"community-twitter-cmlznl": "Twitter",
+	"community-twitter-cmlznl": "Pássaro azul",
 	"community-uv-day-cmmfg9": "Dia UV",
 	"community-v2-cmlofg": "Estúdio Marfim",
 	"community-vermillion-cmmtjp": "Vermelhão",
@@ -1439,12 +1484,19 @@ var themeLabels_pt = {
 	"cosmic-night": "Noite Cósmica",
 	cyberpunk: cyberpunk,
 	"default": "Padrão",
-	"doom-64": "Doom 64",
+	"doom-64": "Inferno",
+	dusk: dusk,
 	"elegant-luxury": "Luxo Elegante",
 	forest: forest,
+	glacier: glacier,
 	graphite: graphite,
+	harvest: harvest,
+	huerta: huerta,
 	indigo: indigo,
-	"kodama-grove": "Bosque Kodama",
+	"kodama-grove": "Arvoredo",
+	lagoon: lagoon,
+	marisqueria: marisqueria,
+	matcha: matcha,
 	midnight: midnight,
 	"midnight-bloom": "Flor da Meia-noite",
 	"mocha-mousse": "Mousse de Mocha",
@@ -1453,53 +1505,49 @@ var themeLabels_pt = {
 	"neo-brutalism": "Neobrutalismo",
 	"northern-lights": "Aurora Boreal",
 	notebook: notebook,
+	obsidian: obsidian,
 	ocean: ocean,
 	"ocean-breeze": "Brisa do Mar",
+	parrilla: parrilla,
 	"pastel-dreams": "Sonhos Pastel",
 	perpetuity: perpetuity,
 	"quantum-rose": "Rosa Quântica",
+	redwood: redwood,
 	"retro-arcade": "Arcade Retro",
 	rose: rose,
+	sakura: sakura,
 	"solar-dusk": "Crepúsculo Solar",
 	"starry-night": "Noite Estrelada",
 	sunset: sunset,
 	"sunset-horizon": "Horizonte Pôr do Sol",
 	supabase: supabase,
-	"t3-chat": "T3 Chat",
+	"t3-chat": "Malva",
 	tangerine: tangerine,
+	taqueria: taqueria,
 	teal: teal,
-	twitter: twitter,
-	"vintage-paper": "Papel Vintage",
-	"violet-bloom": "Flor Violeta",
-	carnival: carnival,
-	"community-chalk-cmmjgo": "Giz",
-	dusk: dusk,
-	glacier: glacier,
-	harvest: harvest,
-	lagoon: lagoon,
-	matcha: matcha,
-	obsidian: obsidian,
-	redwood: redwood,
-	sakura: sakura,
 	terracotta: terracotta,
 	tomato: tomato,
-	"tw-red": "Vermelho",
-	"tw-orange": "Laranja",
+	trattoria: trattoria,
 	"tw-amber": "Âmbar",
-	"tw-yellow": "Amarelo",
-	"tw-lime": "Lima",
-	"tw-green": "Verde",
-	"tw-emerald": "Esmeralda",
-	"tw-teal": "Ciano",
-	"tw-cyan": "Ciano Claro",
-	"tw-sky": "Azul Céu",
 	"tw-blue": "Azul",
-	"tw-indigo": "Índigo",
-	"tw-violet": "Violeta",
-	"tw-purple": "Roxo",
+	"tw-cyan": "Ciano Claro",
+	"tw-emerald": "Esmeralda",
 	"tw-fuchsia": "Fúcsia",
-	"tw-pink": "Rosa",
-	"tw-rose": "Rosa"
+	"tw-green": "Verde",
+	"tw-indigo": "Índigo",
+	"tw-lime": "Lima",
+	"tw-orange": "Laranja",
+	"tw-pink": "Rosado",
+	"tw-purple": "Roxo",
+	"tw-red": "Vermelho",
+	"tw-rose": "Rosa intenso",
+	"tw-sky": "Azul Céu",
+	"tw-teal": "Turquesa",
+	"tw-violet": "Violeta",
+	"tw-yellow": "Amarelo",
+	twitter: twitter,
+	"vintage-paper": "Papel Vintage",
+	"violet-bloom": "Flor Violeta"
 };
 
 var all$2 = "All";
@@ -1651,7 +1699,11 @@ declare const tweakcnThemes: Theme[];
 
 declare const communityThemes: Theme[];
 
+declare const recommendedThemes: Theme[];
+/** The library theme each recommended one was derived from, by name. */
+declare const recommendedThemeSources: Record<string, string>;
+
 /** All themes — 10 curated built-in + 17 Tailwind basic + 10 Claude + 37 tweakcn */
 declare const themes: Theme[];
 
-export { type AdjustVividnessOptions, COCUYWIND_VERSION, CONTRAST_AA_LARGE_TEXT, CONTRAST_AA_TEXT, CONTRAST_AA_UI, type ColorToken, type ContrastFloorOptions, type CreateThemeConfig, FONTS, FONT_ADJUSTMENTS, type FontAdjustment, type FontFamily, type FontKey, PATTERN_MAX_EFFECTIVE_OPACITY, PATTERN_TINT_OPACITY_MULTIPLIER, type PatternCssVars, type PatternCssVarsOptions, type PatternStyle, type PatternType, type RawColor, type ResolvedTokens, type Rgb, SHADOW_COLOR, SHADOW_SCALE, type StealMeta, type StoredTheme, TAILWIND_COLORS, type TailwindColor, type TailwindShade, type TailwindToken, type Theme, type ThemeFonts, type ThemePattern, type ThemeTokens, type ThemeValidationResult, type TweakCNRegistryEntry, type TweakCNThemeItem, VIVIDNESS_PRESETS, type VividnessPreset, adjustVividness, amberMinimalTheme, amberTheme, amethystHazeTheme, boldTechTheme, bookmarkletUrl, browserSnippet, bubblegumTheme, builtinThemes, caffeineTheme, candyTheme, candylandTheme, catppuccinTheme, claudeTheme, claudeThemes, claymorphismTheme, cleanSlateTheme, communityThemes, contrastRatio, cosmicNightTheme, createTheme, cyberpunkTheme, defaultTheme, defineTheme, deserializeTheme, doom64Theme, elegantLuxuryTheme, ensureContrast, ensureThemeContrast, extendTheme, fetchAllTweakCNThemes, fetchTweakCNRegistry, fetchTweakCNTheme, forestTheme, generateCSS, generatePattern, generateThemeVariables, googleFontsUrl, graphiteTheme, indigoTheme, kodamaGroveTheme, meetsContrast, midnightBloomTheme, midnightTheme, mochaMousseTheme, modernMinimalTheme, natureTheme, neoBrutalismTheme, northernLightsTheme, notebookTheme, oceanBreezeTheme, oceanTheme, parseColorToRgb, pastelDreamsTheme, patternToCssVars, perpetuityTheme, quantumRoseTheme, raw, relativeLuminance, resolveColor, resolveTokens, retroArcadeTheme, roseTheme, serializeTheme, solarDuskTheme, starryNightTheme, storedThemeToCSS, sunsetHorizonTheme, sunsetTheme, supabaseTheme, t3ChatTheme, tailwindBasicThemes, tangerineTheme, tealTheme, themeCategoryLabels_en as themeCategoryLabelsEn, themeCategoryLabels_es as themeCategoryLabelsEs, themeCategoryLabels_pt as themeCategoryLabelsPt, themeFromCSS, themeFromCSSVars, themeFromSnippetOutput, themeFromTweakCNItem, themeLabels_en as themeLabelsEn, themeLabels_es as themeLabelsEs, themeLabels_pt as themeLabelsPt, themes, tweakcnBookmarkletUrl, tweakcnSnippet, tweakcnThemes, twitterTheme, validateStoredTheme, vintagePaperTheme, violetBloomTheme };
+export { type AdjustVividnessOptions, COCUYWIND_VERSION, CONTRAST_AA_LARGE_TEXT, CONTRAST_AA_TEXT, CONTRAST_AA_UI, type ColorToken, type ContrastFloorOptions, type CreateThemeConfig, FONTS, FONT_ADJUSTMENTS, type FontAdjustment, type FontFamily, type FontKey, PATTERN_MAX_EFFECTIVE_OPACITY, PATTERN_TINT_OPACITY_MULTIPLIER, type PatternCssVars, type PatternCssVarsOptions, type PatternStyle, type PatternType, type RawColor, type ResolvedTokens, type Rgb, SHADOW_COLOR, SHADOW_SCALE, type StealMeta, type StoredTheme, TAILWIND_COLORS, type TailwindColor, type TailwindShade, type TailwindToken, type Theme, type ThemeFonts, type ThemePattern, type ThemeTokens, type ThemeValidationResult, type TweakCNRegistryEntry, type TweakCNThemeItem, VIVIDNESS_PRESETS, type VividnessPreset, adjustVividness, amberMinimalTheme, amberTheme, amethystHazeTheme, boldTechTheme, bookmarkletUrl, browserSnippet, bubblegumTheme, builtinThemes, caffeineTheme, candyTheme, candylandTheme, catppuccinTheme, claudeTheme, claudeThemes, claymorphismTheme, cleanSlateTheme, communityThemes, contrastRatio, cosmicNightTheme, createTheme, cyberpunkTheme, defaultTheme, defineTheme, deserializeTheme, doom64Theme, elegantLuxuryTheme, ensureContrast, ensureThemeContrast, extendTheme, fetchAllTweakCNThemes, fetchTweakCNRegistry, fetchTweakCNTheme, forestTheme, generateCSS, generatePattern, generateThemeVariables, googleFontsUrl, graphiteTheme, indigoTheme, kodamaGroveTheme, meetsContrast, midnightBloomTheme, midnightTheme, mochaMousseTheme, modernMinimalTheme, natureTheme, neoBrutalismTheme, northernLightsTheme, notebookTheme, oceanBreezeTheme, oceanTheme, parseColorToRgb, pastelDreamsTheme, patternToCssVars, perpetuityTheme, quantumRoseTheme, raw, recommendedThemeSources, recommendedThemes, relativeLuminance, resolveColor, resolveTokens, retroArcadeTheme, roseTheme, serializeTheme, solarDuskTheme, starryNightTheme, storedThemeToCSS, sunsetHorizonTheme, sunsetTheme, supabaseTheme, t3ChatTheme, tailwindBasicThemes, tangerineTheme, tealTheme, themeCategoryLabels_en as themeCategoryLabelsEn, themeCategoryLabels_es as themeCategoryLabelsEs, themeCategoryLabels_pt as themeCategoryLabelsPt, themeFromCSS, themeFromCSSVars, themeFromSnippetOutput, themeFromTweakCNItem, themeLabels_en as themeLabelsEn, themeLabels_es as themeLabelsEs, themeLabels_pt as themeLabelsPt, themes, tweakcnBookmarkletUrl, tweakcnSnippet, tweakcnThemes, twitterTheme, validateStoredTheme, vintagePaperTheme, violetBloomTheme };
