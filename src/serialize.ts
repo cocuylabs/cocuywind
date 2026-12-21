@@ -22,7 +22,7 @@ const SAFE_FONT = /^[A-Za-z0-9 '",.()_-]+$/
 const SAFE_RADIUS = /^\d*\.?\d+(rem|px|em|%)?$/
 const SAFE_VAR_REF = /^var\(--[a-z0-9-]+\)$/
 const SAFE_BG_IMAGE =
-  /^url\((['"]?)(https:\/\/[^'"()\s<>;{}\\]+|data:image\/(png|jpe?g|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+)\1\)$/
+  /^url\((['"]?)(https?:\/\/[^'"()\s<>;{}\\]+|data:image\/(png|jpe?g|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+)\1\)$/
 const PATTERN_TINTS = ['primary', 'secondary', 'accent'] as const
 const PATTERN_SIZES = ['sm', 'md', 'lg'] as const
 
@@ -112,7 +112,7 @@ function validateStyles(value: unknown, errors: string[]): void {
 /**
  * Validates a value as a well-formed StoredTheme whose every CSS-bound value
  * has a safe shape: colors parse, fonts/radius match a strict pattern, the
- * pattern is a known type, and `backgroundImage` is an https or data-image URL.
+ * pattern is a known type, and `backgroundImage` is an http(s) or data-image URL.
  *
  * `storedThemeToCSS` and `themeCssVars` run this themselves; call it to reject
  * a theme before saving it.

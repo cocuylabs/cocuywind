@@ -231,7 +231,7 @@ import { parseStoredTheme } from 'cocuywind'
 const stored = parseStoredTheme(row.style) // null → render your default theme
 ```
 
-`parseStoredTheme` accepts JSON text or a parsed value and returns `null` unless `validateStoredTheme` passes. The validator checks shapes, not a blocklist: every one of the 19 tokens in both modes is a color the library can parse (oklch, hex, rgb, hsl) and no other keys exist; fonts and radius match strict patterns; the pattern is a known type with in-range opacity; `backgroundImage` is an `https:` or `data:image` URL. None of those allow `;`, `{`, `}`, `<`, `>` or `\`. `storedThemeToCSS` returns `''` and `themeCssVars` returns `null` for an invalid theme, so a bad row degrades to the default theme instead of reaching the page.
+`parseStoredTheme` accepts JSON text or a parsed value and returns `null` unless `validateStoredTheme` passes. The validator checks shapes, not a blocklist: every one of the 19 tokens in both modes is a color the library can parse (oklch, hex, rgb, hsl) and no other keys exist; fonts and radius match strict patterns; the pattern is a known type with in-range opacity; `backgroundImage` is an `http(s):` or `data:image` URL (local Supabase serves over http). None of those allow `;`, `{`, `}`, `<`, `>` or `\`. `storedThemeToCSS` returns `''` and `themeCssVars` returns `null` for an invalid theme, so a bad row degrades to the default theme instead of reaching the page.
 
 ### What `storedThemeToCSS` gives you
 
